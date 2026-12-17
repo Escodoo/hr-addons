@@ -1,0 +1,603 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 Escodoo
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <template id="portal_my_assessments" name="My Assessments">
+        <t t-call="portal.portal_layout">
+            <div class="container mt-3">
+                <h3>Behavioral Assessment</h3>
+                <ul class="nav nav-tabs mb-3">
+                    <li class="nav-item">
+                        <a
+                            href="/my/assessments"
+                            t-attf-class="nav-link#{' active' if page_name == 'my_assessments' else ''}"
+                        >Pending</a>
+                    </li>
+                    <li class="nav-item">
+                        <a
+                            href="/my/assessments/results"
+                            t-attf-class="nav-link#{' active' if page_name == 'my_assessment_results' else ''}"
+                        >My results</a>
+                    </li>
+                </ul>
+
+                <h5 class="mt-4">Evaluate My Manager</h5>
+                <t t-if="manager_assessments">
+                    <div class="list-group mb-4">
+                        <t t-foreach="manager_assessments" t-as="assessment">
+                            <a
+                                t-attf-href="/my/assessments/#{assessment.id}"
+                                class="list-group-item list-group-item-action"
+                            >
+                                <div class="d-flex justify-content-between">
+                                    <strong t-out="assessment.questionary_id.name" />
+                                    <span
+                                        class="badge badge-secondary"
+                                        t-out="assessment.state"
+                                    />
+                                </div>
+                                <small t-out="assessment.employee_id.name" />
+                            </a>
+                        </t>
+                    </div>
+                </t>
+                <t t-else="">
+                    <p class="text-muted">
+                        No pending evaluation of your manager.
+                    </p>
+                </t>
+
+                <h5>Evaluate My Peers</h5>
+                <t t-if="peer_assessments">
+                    <div class="list-group mb-4">
+                        <t t-foreach="peer_assessments" t-as="assessment">
+                            <a
+                                t-attf-href="/my/assessments/#{assessment.id}"
+                                class="list-group-item list-group-item-action"
+                            >
+                                <div class="d-flex justify-content-between">
+                                    <strong t-out="assessment.questionary_id.name" />
+                                    <span
+                                        class="badge badge-secondary"
+                                        t-out="assessment.state"
+                                    />
+                                </div>
+                                <small t-out="assessment.employee_id.name" />
+                            </a>
+                        </t>
+                    </div>
+                </t>
+                <t t-else="">
+                    <p class="text-muted">
+                        No pending peer evaluation.
+                    </p>
+                </t>
+
+                <h5>Self-assessment</h5>
+                <t t-if="self_assessments">
+                    <div class="list-group">
+                        <t t-foreach="self_assessments" t-as="assessment">
+                            <a
+                                t-attf-href="/my/assessments/#{assessment.id}"
+                                class="list-group-item list-group-item-action"
+                            >
+                                <div class="d-flex justify-content-between">
+                                    <strong t-out="assessment.questionary_id.name" />
+                                    <span
+                                        class="badge badge-secondary"
+                                        t-out="assessment.state"
+                                    />
+                                </div>
+                            </a>
+                        </t>
+                    </div>
+                </t>
+                <t t-else="">
+                    <p class="text-muted">
+                        No pending self-assessment.
+                    </p>
+                </t>
+
+                <t t-if="not assessments">
+                    <p class="text-muted mt-4">
+                        You have no assessments to answer.
+                    </p>
+                </t>
+            </div>
+        </t>
+    </template>
+
+    <template id="portal_my_results" name="My Assessment Results">
+        <t t-call="portal.portal_layout">
+            <div class="container mt-3">
+                <h3>Behavioral Assessment</h3>
+                <ul class="nav nav-tabs mb-3">
+                    <li class="nav-item">
+                        <a
+                            href="/my/assessments"
+                            t-attf-class="nav-link#{' active' if page_name == 'my_assessments' else ''}"
+                        >Pending</a>
+                    </li>
+                    <li class="nav-item">
+                        <a
+                            href="/my/assessments/results"
+                            t-attf-class="nav-link#{' active' if page_name == 'my_assessment_results' else ''}"
+                        >My results</a>
+                    </li>
+                </ul>
+                <t t-if="not assessments and not peer_sections and not team_sections">
+                    <p class="text-muted">
+                        No released results yet.
+                    </p>
+                </t>
+                <t t-foreach="assessments" t-as="assessment">
+                    <div class="card mb-3">
+                        <div class="card-header d-flex justify-content-between">
+                            <strong t-out="assessment.questionary_id.name" />
+                            <span
+                                class="text-muted"
+                                t-out="period_names[assessment.id]"
+                            />
+                        </div>
+                        <div class="card-body">
+                            <p class="mb-2">
+                                <t t-if="assessment.evaluation_type == 'self'">
+                                    Self-assessment
+                                </t>
+                                <t t-else="">
+                                    Evaluation by my manager
+                                </t>
+                                — overall score:
+                                <strong
+                                t-if="assessment.profile_id"
+                                t-out="'%.2f' % assessment.profile_id.overall_score"
+                            />
+                            </p>
+                            <t t-if="assessment.profile_id">
+                                <table class="table table-sm mb-0">
+                                    <thead>
+                                        <tr>
+                                            <th>Topic</th>
+                                            <th class="text-end">Score</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <t
+                                            t-foreach="assessment.profile_id.profile_topic_ids"
+                                            t-as="line"
+                                        >
+                                            <tr>
+                                                <td t-out="line.topic_id.name" />
+                                                <td
+                                                    class="text-end"
+                                                    t-out="'%.2f' % line.score"
+                                                />
+                                            </tr>
+                                        </t>
+                                    </tbody>
+                                </table>
+                            </t>
+                        </div>
+                    </div>
+                </t>
+                <t t-if="peer_sections">
+                    <h5 class="mt-4">Peer evaluation (average)</h5>
+                    <p class="text-muted small">
+                        Averages only. Shown with at least <t
+                        t-out="min_responses"
+                    /> responses.
+                    </p>
+                </t>
+                <t t-foreach="peer_sections" t-as="section">
+                    <div class="card mb-3">
+                        <div class="card-header d-flex justify-content-between">
+                            <strong t-out="section['questionary']" />
+                            <span class="text-muted" t-out="section['period']" />
+                        </div>
+                        <div class="card-body">
+                            <t t-if="section['enough']">
+                                <table class="table table-sm mb-0">
+                                    <thead>
+                                        <tr>
+                                            <th>Topic</th>
+                                            <th class="text-end">Score</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <t t-foreach="section['rows']" t-as="row">
+                                            <tr>
+                                                <td t-out="row['name']" />
+                                                <td
+                                                    class="text-end"
+                                                    t-out="'%.2f' % row['score']"
+                                                />
+                                            </tr>
+                                        </t>
+                                    </tbody>
+                                </table>
+                            </t>
+                            <t t-else="">
+                                <p class="mb-0 text-muted">
+                                    Not enough responses to show the average yet.
+                                </p>
+                            </t>
+                        </div>
+                    </div>
+                </t>
+                <t t-if="is_leader">
+                    <h5 class="mt-4">My team (average)</h5>
+                    <p class="text-muted small">
+                        How my team evaluates my leadership. Averages only, shown with at least <t
+                        t-out="min_responses"
+                    /> responses.
+                    </p>
+                    <t t-if="not team_sections">
+                        <p class="text-muted">No released team evaluation yet.</p>
+                    </t>
+                </t>
+                <t t-foreach="team_sections" t-as="section">
+                    <div class="card mb-3">
+                        <div class="card-header d-flex justify-content-between">
+                            <strong t-out="section['questionary']" />
+                            <span class="text-muted" t-out="section['period']" />
+                        </div>
+                        <div class="card-body">
+                            <t t-if="section['enough']">
+                                <table class="table table-sm mb-0">
+                                    <thead>
+                                        <tr>
+                                            <th>Topic</th>
+                                            <th class="text-end">Score</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <t t-foreach="section['rows']" t-as="row">
+                                            <tr>
+                                                <td t-out="row['name']" />
+                                                <td
+                                                    class="text-end"
+                                                    t-out="'%.2f' % row['score']"
+                                                />
+                                            </tr>
+                                        </t>
+                                    </tbody>
+                                </table>
+                            </t>
+                            <t t-else="">
+                                <p class="mb-0 text-muted">
+                                    Not enough responses to show the average yet.
+                                </p>
+                            </t>
+                        </div>
+                    </div>
+                </t>
+            </div>
+        </t>
+    </template>
+
+    <template id="portal_assessment_form" name="Assessment Form">
+        <t t-call="portal.portal_layout">
+            <div class="container mt-3">
+                <h3 t-out="assessment.questionary_id.name" />
+                <p class="text-muted">
+                    Evaluating:
+                    <strong t-out="assessment.employee_id.name" />
+                </p>
+                <t t-if="consent_pending">
+                    <div
+                        t-attf-class="alert mt-3 #{'alert-warning' if consent_blocking else 'alert-info'}"
+                    >
+                        <t t-if="consent_blocking">
+                            <t t-if="consent_missing">
+                                <strong>Consent not given.</strong>
+                                Without your consent the answers cannot be sent.
+                            </t>
+                            <t t-else="">
+                                <strong>Consent required.</strong>
+                                Read the term and accept it to answer this assessment.
+                            </t>
+                        </t>
+                        <t t-else="">
+                            Please read the consent term before answering.
+                        </t>
+                        <div class="mt-2">
+                            <button
+                                type="button"
+                                class="btn btn-sm btn-primary"
+                                data-consent-open="1"
+                            >Read the consent term</button>
+                        </div>
+                    </div>
+                </t>
+                <form
+                    t-attf-action="/my/assessments/#{assessment.id}/submit"
+                    method="post"
+                    t-att-data-scale-min="scale_min"
+                    t-att-data-scale-max="scale_max"
+                >
+                    <input type="hidden" name="csrf_token" t-att-value="csrf_token" />
+                    <t t-if="error">
+                        <div class="alert alert-danger">
+                            Please answer all the questions before submitting.
+                        </div>
+                    </t>
+                    <div id="liveScores" class="card mb-4 border-primary">
+                        <div class="card-header">
+                            <strong>My average so far</strong>
+                            <small class="text-muted">
+                                Updates as you answer. Saved only when you submit.
+                            </small>
+                        </div>
+                        <div class="card-body">
+                            <table class="table table-sm mb-2">
+                                <tbody id="liveScoreRows" />
+                            </table>
+                            <p class="mb-0">
+                                <strong>Overall:</strong>
+                                <span id="liveScoreOverall">—</span>
+                            </p>
+                        </div>
+                    </div>
+                    <t t-foreach="sections" t-as="section">
+                        <div
+                            class="card mb-4"
+                            t-att-data-topic="section['topic'].id"
+                            t-att-data-weight="section['topic'].weight"
+                        >
+                            <div class="card-header">
+                                <strong t-out="section['topic'].name" />
+                            </div>
+                            <div class="card-body">
+                                <t t-foreach="section['rows']" t-as="row">
+                                    <t t-if="row['question'].type == 'objective'">
+                                        <div
+                                            class="row align-items-center g-2 py-2 border-bottom"
+                                        >
+                                            <div class="col-md-8">
+                                                <t t-out="row['question'].text" />
+                                                <span class="text-danger">*</span>
+                                            </div>
+                                            <div class="col-md-4">
+                                                <select
+                                                    t-attf-name="answer_#{row['question'].id}"
+                                                    t-attf-class="form-select form-select-sm#{' is-invalid' if row['missing'] else ''}"
+                                                    t-att-aria-label="row['question'].text"
+                                                    t-att-data-inverted="'1' if row['question'].inverted else None"
+                                                    required="required"
+                                                >
+                                                    <option value="">—</option>
+                                                    <t
+                                                        t-foreach="row['values']"
+                                                        t-as="v"
+                                                    >
+                                                        <option
+                                                            t-att-value="v"
+                                                            t-att-selected="'selected' if row['selected'] == v else None"
+                                                            t-out="v"
+                                                        />
+                                                    </t>
+                                                </select>
+                                            </div>
+                                        </div>
+                                    </t>
+                                    <t t-else="">
+                                        <div class="mb-3">
+                                            <label class="form-label">
+                                                <t t-out="row['question'].text" />
+                                                <span class="text-danger">*</span>
+                                            </label>
+                                            <textarea
+                                                t-attf-name="answer_#{row['question'].id}"
+                                                t-attf-class="form-control#{' is-invalid' if row['missing'] else ''}"
+                                                rows="3"
+                                                required="required"
+                                                t-esc="row['text']"
+                                            />
+                                        </div>
+                                    </t>
+                                </t>
+                            </div>
+                        </div>
+                    </t>
+                    <button
+                        id="assessmentSubmit"
+                        type="submit"
+                        class="btn btn-primary"
+                        t-att-disabled="'disabled' if consent_pending and consent_blocking else None"
+                    >
+                        Submit
+                    </button>
+                </form>
+                <script>
+                    (function () {
+                        var form = document.querySelector('form[action$="/submit"]');
+                        if (!form) return;
+                        var rowsEl = document.getElementById("liveScoreRows");
+                        var overallEl = document.getElementById("liveScoreOverall");
+                        if (!rowsEl || !overallEl) return;
+                        var min = parseFloat(form.getAttribute("data-scale-min"));
+                        var max = parseFloat(form.getAttribute("data-scale-max"));
+                        var hasScale = !isNaN(min) &amp;&amp; !isNaN(max);
+                        var cards = form.querySelectorAll(".card[data-topic]");
+                        function fmt(value) {
+                            return value === null ? "—" : value.toFixed(2);
+                        }
+                        function refresh() {
+                            var scored = [];
+                            rowsEl.textContent = "";
+                            cards.forEach(function (card) {
+                                var name = card.querySelector(".card-header strong").textContent.trim();
+                                var weight = parseFloat(card.getAttribute("data-weight")) || 0;
+                                var sum = 0;
+                                var count = 0;
+                                card.querySelectorAll('select[name^="answer_"]').forEach(function (sel) {
+                                    if (sel.value === "") return;
+                                    var value = parseFloat(sel.value);
+                                    if (sel.getAttribute("data-inverted") === "1" &amp;&amp; hasScale) {
+                                        value = min + max - value;
+                                    }
+                                    sum += value;
+                                    count += 1;
+                                });
+                                var score = count ? sum / count : null;
+                                if (score !== null) scored.push({ score: score, weight: weight });
+                                var tr = document.createElement("tr");
+                                var td1 = document.createElement("td");
+                                td1.textContent = name;
+                                var td2 = document.createElement("td");
+                                td2.className = "text-end";
+                                td2.textContent = fmt(score);
+                                tr.appendChild(td1);
+                                tr.appendChild(td2);
+                                rowsEl.appendChild(tr);
+                            });
+                            var total = scored.reduce(function (acc, item) { return acc + item.weight; }, 0);
+                            var overall = null;
+                            if (total > 0) {
+                                overall = scored.reduce(function (acc, item) { return acc + item.score * item.weight; }, 0) / total;
+                            } else if (scored.length) {
+                                overall = scored.reduce(function (acc, item) { return acc + item.score; }, 0) / scored.length;
+                            }
+                            overallEl.textContent = fmt(overall);
+                        }
+                        form.addEventListener("change", refresh);
+                        refresh();
+                    })();
+                </script>
+                <t t-if="consent_pending">
+                    <div
+                        id="consentBackdrop"
+                        class="modal-backdrop fade show"
+                        style="display: none"
+                    />
+                    <div
+                        id="consentModal"
+                        class="modal"
+                        tabindex="-1"
+                        aria-labelledby="consentModalLabel"
+                        style="display: none"
+                    >
+                        <div class="modal-dialog modal-dialog-scrollable modal-lg">
+                            <div class="modal-content">
+                                <form
+                                    t-attf-action="/my/assessments/#{assessment.id}/consent"
+                                    method="post"
+                                >
+                                    <input
+                                        type="hidden"
+                                        name="csrf_token"
+                                        t-att-value="csrf_token"
+                                    />
+                                    <div class="modal-header">
+                                        <h5 id="consentModalLabel" class="modal-title">
+                                            Consent
+                                        </h5>
+                                        <button
+                                            t-if="not consent_blocking"
+                                            type="button"
+                                            class="btn-close"
+                                            data-consent-close="1"
+                                            aria-label="Close"
+                                        />
+                                    </div>
+                                    <div class="modal-body" t-out="consent_term" />
+                                    <div class="modal-footer">
+                                        <button
+                                            type="button"
+                                            class="btn btn-secondary"
+                                            data-consent-close="1"
+                                        >
+                                            <t
+                                                t-if="consent_blocking"
+                                            >I do not agree</t>
+                                            <t t-else="">Close</t>
+                                        </button>
+                                        <button
+                                            type="submit"
+                                            name="accept"
+                                            value="1"
+                                            class="btn btn-primary"
+                                        >I have read and agree</button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                    <script>
+                        (function () {
+                            var modal = document.getElementById("consentModal");
+                            var backdrop = document.getElementById("consentBackdrop");
+                            function show() {
+                                modal.style.display = "block";
+                                backdrop.style.display = "block";
+                                document.body.classList.add("modal-open");
+                            }
+                            function hide() {
+                                modal.style.display = "none";
+                                backdrop.style.display = "none";
+                                document.body.classList.remove("modal-open");
+                            }
+                            document.querySelectorAll("[data-consent-close]").forEach(function (button) {
+                                button.addEventListener("click", hide);
+                            });
+                            document.querySelectorAll("[data-consent-open]").forEach(function (button) {
+                                button.addEventListener("click", show);
+                            });
+                            show();
+                        })();
+                    </script>
+                </t>
+            </div>
+        </t>
+    </template>
+
+    <template id="portal_no_access" name="No Access">
+        <t t-call="portal.portal_layout">
+            <div class="container mt-3">
+                <p class="text-muted">
+                    You do not have access to behavioral assessments.
+                </p>
+            </div>
+        </t>
+    </template>
+
+    <template
+        id="portal_layout_menu"
+        name="Portal layout: behavioral assessment menu entry"
+        inherit_id="portal.portal_breadcrumbs"
+        priority="35"
+    >
+        <xpath expr="//ol[hasclass('o_portal_submenu')]" position="inside">
+            <li
+                t-if="page_name == 'my_assessments'"
+                t-attf-class="breadcrumb-item #{'active' if not assessments else ''}"
+            >
+                <t>Behavioral Assessment</t>
+            </li>
+        </xpath>
+    </template>
+
+    <template
+        id="portal_my_home_assessment"
+        name="Behavioral Assessment"
+        customize_show="True"
+        inherit_id="portal.portal_my_home"
+        priority="35"
+    >
+        <xpath expr="//div[hasclass('o_portal_docs')]" position="before">
+            <t t-set="portal_service_category_enable" t-value="True" />
+        </xpath>
+        <div id="portal_service_category" position="inside">
+            <t t-call="portal.portal_docs_entry">
+                <t
+                    t-set="icon"
+                    t-value="'/hr_behavioral_assessment_portal/static/src/img/assessment.svg'"
+                />
+                <t t-set="title">Behavioral Assessment</t>
+                <t t-set="url" t-value="'/my/assessments'" />
+                <t t-set="text">Self-assessment and evaluation of your manager</t>
+                <t t-set="config_card" t-value="True" />
+            </t>
+        </div>
+    </template>
+</odoo>

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 Escodoo
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <record id="assessment_view_form" model="ir.ui.view">
+        <field name="name">hr.behavioral.assessment.assessment.form.portal</field>
+        <field name="model">hr_behavioral_assessment.assessment</field>
+        <field name="inherit_id" ref="hr_behavioral_assessment.assessment_view_form" />
+        <field name="arch" type="xml">
+            <xpath expr="//button[@name='action_send']" position="after">
+                <button
+                    name="action_resend_invitation"
+                    type="object"
+                    string="Resend Invitation"
+                    invisible="state not in ['sent', 'in_progress']"
+                />
+            </xpath>
+            <xpath expr="//field[@name='deadline']" position="after">
+                <field name="consent_date" />
+            </xpath>
+        </field>
+    </record>
+</odoo>

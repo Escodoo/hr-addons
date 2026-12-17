@@ -1,0 +1,438 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* hr_behavioral_assessment_portal
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-17 02:00+0000\n"
+"PO-Revision-Date: 2026-12-17 02:00+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: hr_behavioral_assessment_portal
+#: model:mail.template,body_html:hr_behavioral_assessment_portal.mail_template_assessment_self
+msgid ""
+"<div style=\"margin: 0px; padding: 0px;\">\n"
+"                <p>Hello <t t-out=\"object.respondent_id.name\"/>,</p>\n"
+"                <p>\n"
+"                    It is time for your self-assessment of\n"
+"                    <strong>\n"
+"                    <t t-out=\"object.questionary_id.name\"/>\n"
+"                </strong>.\n"
+"                </p>\n"
+"                <t t-if=\"object.deadline\">\n"
+"                    <p>Please complete it by <t t-out=\"object.deadline\"/>.</p>\n"
+"                </t>\n"
+"                <p>\n"
+"                    <a t-att-href=\"object.portal_url\" style=\"background-color: #875A7B; color: #ffffff; padding: 8px 16px; text-decoration: none; border-radius: 4px;\">Start my self-assessment</a>\n"
+"                </p>\n"
+"                <p>You need to be logged in to the portal to open the link.</p>\n"
+"            </div>\n"
+"        "
+msgstr ""
+
+#. module: hr_behavioral_assessment_portal
+#: model:mail.template,body_html:hr_behavioral_assessment_portal.mail_template_assessment_invitation
+msgid ""
+"<div style=\"margin: 0px; padding: 0px;\">\n"
+"                <p>Hello <t t-out=\"object.respondent_id.name\"/>,</p>\n"
+"                <p>\n"
+"                    You have been invited to answer the behavioral assessment\n"
+"                    <strong>\n"
+"                    <t t-out=\"object.questionary_id.name\"/>\n"
+"                </strong>\n"
+"                    about <strong>\n"
+"                    <t t-out=\"object.employee_id.name\"/>\n"
+"                </strong>.\n"
+"                </p>\n"
+"                <t t-if=\"object.deadline\">\n"
+"                    <p>Please answer until <t t-out=\"object.deadline\"/>.</p>\n"
+"                </t>\n"
+"                <p>\n"
+"                    <a t-att-href=\"object.portal_url\" style=\"background-color: #875A7B; color: #ffffff; padding: 8px 16px; text-decoration: none; border-radius: 4px;\">Answer the assessment</a>\n"
+"                </p>\n"
+"                <p>You need to be logged in to the portal to open the link.</p>\n"
+"            </div>\n"
+"        "
+msgstr ""
+
+#. module: hr_behavioral_assessment_portal
+#: model_terms:ir.ui.view,arch_db:hr_behavioral_assessment_portal.portal_assessment_form
+msgid "<option value=\"\">—</option>"
+msgstr ""
+
+#. module: hr_behavioral_assessment_portal
+#: model_terms:ir.ui.view,arch_db:hr_behavioral_assessment_portal.portal_assessment_form
+msgid "<span class=\"text-danger\">*</span>"
+msgstr ""
+
+#. module: hr_behavioral_assessment_portal
+#: model_terms:ir.ui.view,arch_db:hr_behavioral_assessment_portal.portal_assessment_form
+msgid ""
+"<strong>Consent not given.</strong>\n"
+"                                Without your consent the answers cannot be sent."
+msgstr ""
+
+#. module: hr_behavioral_assessment_portal
+#: model_terms:ir.ui.view,arch_db:hr_behavioral_assessment_portal.portal_assessment_form
+msgid ""
+"<strong>Consent required.</strong>\n"
+"                                Read the term and accept it to answer this assessment."
+msgstr ""
+
+#. module: hr_behavioral_assessment_portal
+#: model_terms:ir.ui.view,arch_db:hr_behavioral_assessment_portal.portal_assessment_form
+msgid ""
+"<strong>My average so far</strong>\n"
+"                            <small class=\"text-muted\">\n"
+"                                Updates as you answer. Saved only when you submit.\n"
+"                            </small>"
+msgstr ""
+
+#. module: hr_behavioral_assessment_portal
+#: model_terms:ir.ui.view,arch_db:hr_behavioral_assessment_portal.portal_assessment_form
+msgid ""
+"<strong>Overall:</strong>\n"
+"                                <span id=\"liveScoreOverall\">—</span>"
+msgstr ""
+
+#. module: hr_behavioral_assessment_portal
+#: model:ir.model.fields,field_description:hr_behavioral_assessment_portal.field_hr_behavioral_assessment_assessment__consent_term_snapshot
+msgid "Accepted Consent Term"
+msgstr ""
+
+#. module: hr_behavioral_assessment_portal
+#: model:ir.model.fields,field_description:hr_behavioral_assessment_portal.field_hr_behavioral_assessment_consent__active
+msgid "Active"
+msgstr ""
+
+#. module: hr_behavioral_assessment_portal
+#: model_terms:ir.ui.view,arch_db:hr_behavioral_assessment_portal.portal_my_results
+msgid "Averages only. Shown with at least"
+msgstr ""
+
+#. module: hr_behavioral_assessment_portal
+#: model:ir.model,name:hr_behavioral_assessment_portal.model_hr_behavioral_assessment_assessment
+#: model_terms:ir.ui.view,arch_db:hr_behavioral_assessment_portal.portal_layout_menu
+#: model_terms:ir.ui.view,arch_db:hr_behavioral_assessment_portal.portal_my_assessments
+#: model_terms:ir.ui.view,arch_db:hr_behavioral_assessment_portal.portal_my_home_assessment
+#: model_terms:ir.ui.view,arch_db:hr_behavioral_assessment_portal.portal_my_results
+msgid "Behavioral Assessment"
+msgstr ""
+
+#. module: hr_behavioral_assessment_portal
+#: model:ir.model,name:hr_behavioral_assessment_portal.model_hr_behavioral_assessment_questionary
+msgid "Behavioral Assessment Questionary"
+msgstr ""
+
+#. module: hr_behavioral_assessment_portal
+#: model:mail.template,name:hr_behavioral_assessment_portal.mail_template_assessment_invitation
+msgid "Behavioral Assessment: Invitation"
+msgstr ""
+
+#. module: hr_behavioral_assessment_portal
+#: model:mail.template,name:hr_behavioral_assessment_portal.mail_template_assessment_self
+msgid "Behavioral Assessment: Self-assessment"
+msgstr ""
+
+#. module: hr_behavioral_assessment_portal
+#: model:mail.template,subject:hr_behavioral_assessment_portal.mail_template_assessment_invitation
+msgid "Behavioral assessment: {{ object.questionary_id.name }}"
+msgstr ""
+
+#. module: hr_behavioral_assessment_portal
+#: model:ir.model.fields,field_description:hr_behavioral_assessment_portal.field_hr_behavioral_assessment_consent__blocking
+msgid "Blocking"
+msgstr ""
+
+#. module: hr_behavioral_assessment_portal
+#: model:ir.model.fields,help:hr_behavioral_assessment_portal.field_hr_behavioral_assessment_consent__blocking
+msgid ""
+"Checked: the respondent cannot answer before accepting the term. Unchecked: "
+"the popup can be closed and the questionary can be answered."
+msgstr ""
+
+#. module: hr_behavioral_assessment_portal
+#: model_terms:ir.ui.view,arch_db:hr_behavioral_assessment_portal.portal_assessment_form
+msgid "Close"
+msgstr ""
+
+#. module: hr_behavioral_assessment_portal
+#: model_terms:ir.ui.view,arch_db:hr_behavioral_assessment_portal.portal_assessment_form
+#: model_terms:ir.ui.view,arch_db:hr_behavioral_assessment_portal.questionary_view_form
+msgid "Consent"
+msgstr ""
+
+#. module: hr_behavioral_assessment_portal
+#: model:ir.model.fields,field_description:hr_behavioral_assessment_portal.field_hr_behavioral_assessment_assessment__consent_date
+msgid "Consent On"
+msgstr ""
+
+#. module: hr_behavioral_assessment_portal
+#: model:ir.model,name:hr_behavioral_assessment_portal.model_hr_behavioral_assessment_consent
+#: model:ir.model.fields,field_description:hr_behavioral_assessment_portal.field_hr_behavioral_assessment_questionary__consent_id
+msgid "Consent Term"
+msgstr ""
+
+#. module: hr_behavioral_assessment_portal
+#: model:ir.actions.act_window,name:hr_behavioral_assessment_portal.consent_action
+#: model:ir.ui.menu,name:hr_behavioral_assessment_portal.menu_hr_behavioral_assessment_consent
+msgid "Consent Terms"
+msgstr ""
+
+#. module: hr_behavioral_assessment_portal
+#: model_terms:ir.ui.view,arch_db:hr_behavioral_assessment_portal.consent_view_form
+msgid "Consent Text"
+msgstr ""
+
+#. module: hr_behavioral_assessment_portal
+#: model:ir.model.fields,field_description:hr_behavioral_assessment_portal.field_hr_behavioral_assessment_consent__content
+msgid "Content"
+msgstr ""
+
+#. module: hr_behavioral_assessment_portal
+#: model:ir.model.fields,help:hr_behavioral_assessment_portal.field_hr_behavioral_assessment_assessment__consent_term_snapshot
+msgid "Copy of the consent term the respondent accepted, kept as proof."
+msgstr ""
+
+#. module: hr_behavioral_assessment_portal
+#: model:ir.model.fields,field_description:hr_behavioral_assessment_portal.field_hr_behavioral_assessment_consent__create_uid
+msgid "Created by"
+msgstr ""
+
+#. module: hr_behavioral_assessment_portal
+#: model:ir.model.fields,field_description:hr_behavioral_assessment_portal.field_hr_behavioral_assessment_consent__create_date
+msgid "Created on"
+msgstr ""
+
+#. module: hr_behavioral_assessment_portal
+#: model:ir.model.fields,field_description:hr_behavioral_assessment_portal.field_hr_behavioral_assessment_consent__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: hr_behavioral_assessment_portal
+#: model_terms:ir.ui.view,arch_db:hr_behavioral_assessment_portal.portal_my_assessments
+msgid "Evaluate My Manager"
+msgstr ""
+
+#. module: hr_behavioral_assessment_portal
+#: model_terms:ir.ui.view,arch_db:hr_behavioral_assessment_portal.portal_my_assessments
+msgid "Evaluate My Peers"
+msgstr ""
+
+#. module: hr_behavioral_assessment_portal
+#: model_terms:ir.ui.view,arch_db:hr_behavioral_assessment_portal.portal_assessment_form
+msgid "Evaluating:"
+msgstr ""
+
+#. module: hr_behavioral_assessment_portal
+#: model_terms:ir.ui.view,arch_db:hr_behavioral_assessment_portal.portal_my_results
+msgid "Evaluation by my manager"
+msgstr ""
+
+#. module: hr_behavioral_assessment_portal
+#: model_terms:ir.ui.view,arch_db:hr_behavioral_assessment_portal.portal_my_results
+msgid ""
+"How my team evaluates my leadership. Averages only, shown with at least"
+msgstr ""
+
+#. module: hr_behavioral_assessment_portal
+#: model_terms:ir.ui.view,arch_db:hr_behavioral_assessment_portal.portal_assessment_form
+msgid "I do not agree"
+msgstr ""
+
+#. module: hr_behavioral_assessment_portal
+#: model_terms:ir.ui.view,arch_db:hr_behavioral_assessment_portal.portal_assessment_form
+msgid "I have read and agree"
+msgstr ""
+
+#. module: hr_behavioral_assessment_portal
+#: model:ir.model.fields,field_description:hr_behavioral_assessment_portal.field_hr_behavioral_assessment_consent__id
+msgid "ID"
+msgstr ""
+
+#. module: hr_behavioral_assessment_portal
+#: model:ir.model.fields,field_description:hr_behavioral_assessment_portal.field_hr_behavioral_assessment_consent__write_uid
+msgid "Last Updated by"
+msgstr ""
+
+#. module: hr_behavioral_assessment_portal
+#: model:ir.model.fields,field_description:hr_behavioral_assessment_portal.field_hr_behavioral_assessment_consent__write_date
+msgid "Last Updated on"
+msgstr ""
+
+#. module: hr_behavioral_assessment_portal
+#: model_terms:ir.ui.view,arch_db:hr_behavioral_assessment_portal.portal_my_assessments
+#: model_terms:ir.ui.view,arch_db:hr_behavioral_assessment_portal.portal_my_results
+msgid "My results"
+msgstr ""
+
+#. module: hr_behavioral_assessment_portal
+#: model_terms:ir.ui.view,arch_db:hr_behavioral_assessment_portal.portal_my_results
+msgid "My team (average)"
+msgstr ""
+
+#. module: hr_behavioral_assessment_portal
+#: model:ir.model.fields,field_description:hr_behavioral_assessment_portal.field_hr_behavioral_assessment_consent__name
+msgid "Name"
+msgstr ""
+
+#. module: hr_behavioral_assessment_portal
+#: model_terms:ir.ui.view,arch_db:hr_behavioral_assessment_portal.portal_my_assessments
+msgid "No pending evaluation of your manager."
+msgstr ""
+
+#. module: hr_behavioral_assessment_portal
+#: model_terms:ir.ui.view,arch_db:hr_behavioral_assessment_portal.portal_my_assessments
+msgid "No pending peer evaluation."
+msgstr ""
+
+#. module: hr_behavioral_assessment_portal
+#: model_terms:ir.ui.view,arch_db:hr_behavioral_assessment_portal.portal_my_assessments
+msgid "No pending self-assessment."
+msgstr ""
+
+#. module: hr_behavioral_assessment_portal
+#: model_terms:ir.ui.view,arch_db:hr_behavioral_assessment_portal.portal_my_results
+msgid "No released results yet."
+msgstr ""
+
+#. module: hr_behavioral_assessment_portal
+#: model_terms:ir.ui.view,arch_db:hr_behavioral_assessment_portal.portal_my_results
+msgid "No released team evaluation yet."
+msgstr ""
+
+#. module: hr_behavioral_assessment_portal
+#: model_terms:ir.ui.view,arch_db:hr_behavioral_assessment_portal.portal_my_results
+msgid "Not enough responses to show the average yet."
+msgstr ""
+
+#. module: hr_behavioral_assessment_portal
+#: model_terms:ir.ui.view,arch_db:hr_behavioral_assessment_portal.portal_my_results
+msgid "Peer evaluation (average)"
+msgstr ""
+
+#. module: hr_behavioral_assessment_portal
+#: model_terms:ir.ui.view,arch_db:hr_behavioral_assessment_portal.portal_my_assessments
+#: model_terms:ir.ui.view,arch_db:hr_behavioral_assessment_portal.portal_my_results
+msgid "Pending"
+msgstr ""
+
+#. module: hr_behavioral_assessment_portal
+#: model_terms:ir.ui.view,arch_db:hr_behavioral_assessment_portal.portal_assessment_form
+msgid "Please answer all the questions before submitting."
+msgstr ""
+
+#. module: hr_behavioral_assessment_portal
+#: model_terms:ir.ui.view,arch_db:hr_behavioral_assessment_portal.portal_assessment_form
+msgid "Please read the consent term before answering."
+msgstr ""
+
+#. module: hr_behavioral_assessment_portal
+#: model:ir.model.fields,help:hr_behavioral_assessment_portal.field_hr_behavioral_assessment_questionary__consent_id
+msgid ""
+"Popup shown when the respondent opens this questionary. Leave empty when no "
+"consent is needed."
+msgstr ""
+
+#. module: hr_behavioral_assessment_portal
+#: model:ir.model.fields,field_description:hr_behavioral_assessment_portal.field_hr_behavioral_assessment_assessment__portal_url
+msgid "Portal Url"
+msgstr ""
+
+#. module: hr_behavioral_assessment_portal
+#: model:ir.model.fields,field_description:hr_behavioral_assessment_portal.field_hr_behavioral_assessment_consent__questionary_ids
+msgid "Questionaries"
+msgstr ""
+
+#. module: hr_behavioral_assessment_portal
+#: model_terms:ir.ui.view,arch_db:hr_behavioral_assessment_portal.portal_assessment_form
+msgid "Read the consent term"
+msgstr ""
+
+#. module: hr_behavioral_assessment_portal
+#: model_terms:ir.ui.view,arch_db:hr_behavioral_assessment_portal.assessment_view_form
+msgid "Resend Invitation"
+msgstr ""
+
+#. module: hr_behavioral_assessment_portal
+#: model:ir.model.fields,field_description:hr_behavioral_assessment_portal.field_hr_behavioral_assessment_assessment__respondent_email
+msgid "Respondent Email"
+msgstr ""
+
+#. module: hr_behavioral_assessment_portal
+#: model_terms:ir.ui.view,arch_db:hr_behavioral_assessment_portal.portal_my_results
+msgid "Score"
+msgstr ""
+
+#. module: hr_behavioral_assessment_portal
+#: model_terms:ir.ui.view,arch_db:hr_behavioral_assessment_portal.portal_my_assessments
+#: model_terms:ir.ui.view,arch_db:hr_behavioral_assessment_portal.portal_my_results
+msgid "Self-assessment"
+msgstr ""
+
+#. module: hr_behavioral_assessment_portal
+#: model_terms:ir.ui.view,arch_db:hr_behavioral_assessment_portal.portal_my_home_assessment
+msgid "Self-assessment and evaluation of your manager"
+msgstr ""
+
+#. module: hr_behavioral_assessment_portal
+#: model:mail.template,subject:hr_behavioral_assessment_portal.mail_template_assessment_self
+msgid "Self-assessment: {{ object.questionary_id.name }}"
+msgstr ""
+
+#. module: hr_behavioral_assessment_portal
+#: model:ir.model.fields,help:hr_behavioral_assessment_portal.field_hr_behavioral_assessment_consent__content
+msgid ""
+"Shown as a popup when the respondent opens a questionary that uses this "
+"term."
+msgstr ""
+
+#. module: hr_behavioral_assessment_portal
+#: model_terms:ir.ui.view,arch_db:hr_behavioral_assessment_portal.portal_assessment_form
+msgid "Submit"
+msgstr ""
+
+#. module: hr_behavioral_assessment_portal
+#. odoo-python
+#: code:addons/hr_behavioral_assessment_portal/models/assessment.py:0
+msgid ""
+"The respondent %s has no e-mail. Set the work e-mail of the employee or the "
+"e-mail of its user."
+msgstr ""
+
+#. module: hr_behavioral_assessment_portal
+#: model_terms:ir.ui.view,arch_db:hr_behavioral_assessment_portal.portal_my_results
+msgid "Topic"
+msgstr ""
+
+#. module: hr_behavioral_assessment_portal
+#: model_terms:ir.ui.view,arch_db:hr_behavioral_assessment_portal.consent_view_form
+msgid "Used by"
+msgstr ""
+
+#. module: hr_behavioral_assessment_portal
+#: model_terms:ir.ui.view,arch_db:hr_behavioral_assessment_portal.portal_no_access
+msgid "You do not have access to behavioral assessments."
+msgstr ""
+
+#. module: hr_behavioral_assessment_portal
+#: model_terms:ir.ui.view,arch_db:hr_behavioral_assessment_portal.portal_my_assessments
+msgid "You have no assessments to answer."
+msgstr ""
+
+#. module: hr_behavioral_assessment_portal
+#: model_terms:ir.ui.view,arch_db:hr_behavioral_assessment_portal.portal_my_results
+msgid "responses."
+msgstr ""
+
+#. module: hr_behavioral_assessment_portal
+#: model_terms:ir.ui.view,arch_db:hr_behavioral_assessment_portal.portal_my_results
+msgid "— overall score:"
+msgstr ""
