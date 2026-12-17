@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 Escodoo
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <record id="group_hr_behavioral_assessment_user" model="res.groups">
+        <field name="name">Behavioral Assessment: Evaluator</field>
+        <field name="category_id" ref="base.module_category_human_resources" />
+    </record>
+
+    <record id="group_hr_behavioral_assessment_manager" model="res.groups">
+        <field name="name">Behavioral Assessment: Manager</field>
+        <field name="category_id" ref="base.module_category_human_resources" />
+        <field
+            name="implied_ids"
+            eval="[(4, ref('group_hr_behavioral_assessment_user'))]"
+        />
+        <field name="users" eval="[(4, ref('base.user_admin'))]" />
+    </record>
+    <!-- Evaluators see only their own self and manager results, and only once
+         the results are released. Peer and subordinate evaluations are never
+         listed by name. Managers see everything. -->
+
+    <record id="rule_assessment_manager" model="ir.rule">
+        <field name="name">Assessment: managers see all</field>
+        <field name="model_id" ref="model_hr_behavioral_assessment_assessment" />
+        <field name="domain_force">[(1, "=", 1)]</field>
+        <field
+            name="groups"
+            eval="[(4, ref('group_hr_behavioral_assessment_manager'))]"
+        />
+    </record>
+    <record id="rule_assessment_evaluator" model="ir.rule">
+        <field
+            name="name"
+        >Assessment: evaluators see their own self and manager results once released</field>
+        <field name="model_id" ref="model_hr_behavioral_assessment_assessment" />
+        <field
+            name="domain_force"
+        >[("employee_id.user_id", "=", user.id), ("evaluation_type", "not in", ["upward", "peers"]), ("results_released", "=", True)]</field>
+        <field name="groups" eval="[(4, ref('group_hr_behavioral_assessment_user'))]" />
+    </record>
+    <record id="rule_profile_manager" model="ir.rule">
+        <field name="name">Profile: managers see all</field>
+        <field name="model_id" ref="model_hr_behavioral_assessment_profile" />
+        <field name="domain_force">[(1, "=", 1)]</field>
+        <field
+            name="groups"
+            eval="[(4, ref('group_hr_behavioral_assessment_manager'))]"
+        />
+    </record>
+    <record id="rule_profile_evaluator" model="ir.rule">
+        <field
+            name="name"
+        >Profile: evaluators see their own self and manager results once released</field>
+        <field name="model_id" ref="model_hr_behavioral_assessment_profile" />
+        <field
+            name="domain_force"
+        >[("assessment_id.employee_id.user_id", "=", user.id), ("assessment_id.evaluation_type", "not in", ["upward", "peers"]), ("assessment_id.results_released", "=", True)]</field>
+        <field name="groups" eval="[(4, ref('group_hr_behavioral_assessment_user'))]" />
+    </record>
+    <record id="rule_profile_topic_manager" model="ir.rule">
+        <field name="name">Profile topic: managers see all</field>
+        <field name="model_id" ref="model_hr_behavioral_assessment_profile_topic" />
+        <field name="domain_force">[(1, "=", 1)]</field>
+        <field
+            name="groups"
+            eval="[(4, ref('group_hr_behavioral_assessment_manager'))]"
+        />
+    </record>
+    <record id="rule_profile_topic_evaluator" model="ir.rule">
+        <field
+            name="name"
+        >Profile topic: evaluators see their own self and manager results once released</field>
+        <field name="model_id" ref="model_hr_behavioral_assessment_profile_topic" />
+        <field
+            name="domain_force"
+        >[("profile_id.assessment_id.employee_id.user_id", "=", user.id), ("profile_id.assessment_id.evaluation_type", "not in", ["upward", "peers"]), ("profile_id.assessment_id.results_released", "=", True)]</field>
+        <field name="groups" eval="[(4, ref('group_hr_behavioral_assessment_user'))]" />
+    </record>
+</odoo>

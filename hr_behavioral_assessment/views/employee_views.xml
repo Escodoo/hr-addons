@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 Escodoo
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <record id="hr_employee_view_form_behavioral" model="ir.ui.view">
+        <field name="name">hr.employee.form.behavioral.assessment</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="hr.view_employee_form" />
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <page string="Behavioral Assessment" name="behavioral_assessment">
+                    <h5>Self-assessment and manager evaluation</h5>
+                    <field name="behavioral_direct_assessment_ids" readonly="1">
+                        <list create="false" edit="false" delete="false">
+                            <field name="name" />
+                            <field name="questionary_id" />
+                            <field name="evaluation_type" />
+                            <field name="respondent_id" />
+                            <field name="state" />
+                            <field name="overall_score" />
+                        </list>
+                    </field>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>
