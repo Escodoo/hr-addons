@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 Escodoo
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <record id="mail_template_assessment_invitation" model="mail.template">
+        <field name="name">Behavioral Assessment: Invitation</field>
+        <field name="model_id" ref="model_hr_behavioral_assessment_assessment" />
+        <field
+            name="subject"
+        >Behavioral assessment: {{ object.questionary_id.name }}</field>
+        <field
+            name="email_from"
+        >{{ object.responsible_id.partner_id.email_formatted }}</field>
+        <field name="email_to">{{ object.respondent_email }}</field>
+        <field name="body_html" type="html">
+            <div style="margin: 0px; padding: 0px;">
+                <p>Hello <t t-out="object.respondent_id.name" />,</p>
+                <p>
+                    You have been invited to answer the behavioral assessment
+                    <strong>
+                    <t t-out="object.questionary_id.name" />
+                </strong>
+                    about <strong>
+                    <t t-out="object.employee_id.name" />
+                </strong>.
+                </p>
+                <t t-if="object.deadline">
+                    <p>Please answer until <t t-out="object.deadline" />.</p>
+                </t>
+                <p>
+                    <a
+                        t-att-href="object.portal_url"
+                        style="background-color: #875A7B; color: #ffffff; padding: 8px 16px; text-decoration: none; border-radius: 4px;"
+                    >Answer the assessment</a>
+                </p>
+                <p>You need to be logged in to the portal to open the link.</p>
+            </div>
+        </field>
+        <field name="auto_delete" eval="True" />
+    </record>
+    <record id="mail_template_assessment_self" model="mail.template">
+        <field name="name">Behavioral Assessment: Self-assessment</field>
+        <field name="model_id" ref="model_hr_behavioral_assessment_assessment" />
+        <field name="subject">Self-assessment: {{ object.questionary_id.name }}</field>
+        <field
+            name="email_from"
+        >{{ object.responsible_id.partner_id.email_formatted }}</field>
+        <field name="email_to">{{ object.respondent_email }}</field>
+        <field name="body_html" type="html">
+            <div style="margin: 0px; padding: 0px;">
+                <p>Hello <t t-out="object.respondent_id.name" />,</p>
+                <p>
+                    It is time for your self-assessment of
+                    <strong>
+                    <t t-out="object.questionary_id.name" />
+                </strong>.
+                </p>
+                <t t-if="object.deadline">
+                    <p>Please complete it by <t t-out="object.deadline" />.</p>
+                </t>
+                <p>
+                    <a
+                        t-att-href="object.portal_url"
+                        style="background-color: #875A7B; color: #ffffff; padding: 8px 16px; text-decoration: none; border-radius: 4px;"
+                    >Start my self-assessment</a>
+                </p>
+                <p>You need to be logged in to the portal to open the link.</p>
+            </div>
+        </field>
+        <field name="auto_delete" eval="True" />
+    </record>
+</odoo>
