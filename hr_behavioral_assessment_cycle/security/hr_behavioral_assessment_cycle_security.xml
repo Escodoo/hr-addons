@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 Escodoo
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <record id="rule_result_manager" model="ir.rule">
+        <field name="name">Result: managers see all</field>
+        <field name="model_id" ref="model_hr_behavioral_assessment_result" />
+        <field name="domain_force">[(1, "=", 1)]</field>
+        <field
+            name="groups"
+            eval="[(4, ref('hr_behavioral_assessment.group_hr_behavioral_assessment_manager'))]"
+        />
+    </record>
+    <record id="rule_result_evaluator" model="ir.rule">
+        <field name="name">Result: employees see their own results</field>
+        <field name="model_id" ref="model_hr_behavioral_assessment_result" />
+        <field name="domain_force">[("employee_id.user_id", "=", user.id)]</field>
+        <field
+            name="groups"
+            eval="[(4, ref('hr_behavioral_assessment.group_hr_behavioral_assessment_user'))]"
+        />
+    </record>
+</odoo>

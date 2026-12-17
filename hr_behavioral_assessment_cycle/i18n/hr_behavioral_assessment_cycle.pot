@@ -1,0 +1,390 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* hr_behavioral_assessment_cycle
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-17 02:00+0000\n"
+"PO-Revision-Date: 2026-12-17 02:00+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: hr_behavioral_assessment_cycle
+#. odoo-python
+#: code:addons/hr_behavioral_assessment_cycle/models/cycle.py:0
+msgid "%(created)s assessment(s) created, %(skipped)s skipped."
+msgstr ""
+
+#. module: hr_behavioral_assessment_cycle
+#. odoo-python
+#: code:addons/hr_behavioral_assessment_cycle/models/cycle.py:0
+msgid "%(sent)s assessment(s) sent, %(missing)s without e-mail."
+msgstr ""
+
+#. module: hr_behavioral_assessment_cycle
+#: model:ir.model.fields,help:hr_behavioral_assessment_cycle.field_hr_behavioral_assessment_assessment__adherence
+msgid ""
+"100 when concluded, 0 when only sent. Drafts and cancelled assessments are "
+"left out. The average in a pivot is the adherence rate."
+msgstr ""
+
+#. module: hr_behavioral_assessment_cycle
+#: model:ir.actions.act_window,name:hr_behavioral_assessment_cycle.adherence_action
+#: model:ir.model.fields,field_description:hr_behavioral_assessment_cycle.field_hr_behavioral_assessment_cycle__adherence_html
+#: model:ir.ui.menu,name:hr_behavioral_assessment_cycle.menu_hr_behavioral_assessment_adherence
+#: model_terms:ir.ui.view,arch_db:hr_behavioral_assessment_cycle.cycle_view_form
+msgid "Adherence"
+msgstr ""
+
+#. module: hr_behavioral_assessment_cycle
+#. odoo-python
+#: code:addons/hr_behavioral_assessment_cycle/models/cycle.py:0
+#: model:ir.model.fields,field_description:hr_behavioral_assessment_cycle.field_hr_behavioral_assessment_assessment__adherence
+#: model:ir.model.fields,field_description:hr_behavioral_assessment_cycle.field_hr_behavioral_assessment_cycle__adherence_rate
+msgid "Adherence (%)"
+msgstr ""
+
+#. module: hr_behavioral_assessment_cycle
+#. odoo-python
+#: code:addons/hr_behavioral_assessment_cycle/models/cycle.py:0
+msgid "Adherence: %s"
+msgstr ""
+
+#. module: hr_behavioral_assessment_cycle
+#: model:ir.model.fields,field_description:hr_behavioral_assessment_cycle.field_hr_behavioral_assessment_cycle__assessment_count
+msgid "Assessment Count"
+msgstr ""
+
+#. module: hr_behavioral_assessment_cycle
+#: model:ir.model.fields,field_description:hr_behavioral_assessment_cycle.field_hr_behavioral_assessment_cycle__assessment_ids
+msgid "Assessments"
+msgstr ""
+
+#. module: hr_behavioral_assessment_cycle
+#: model:ir.model.fields,help:hr_behavioral_assessment_cycle.field_hr_employee__behavioral_result_ids
+msgid "Averages by questionary and released cycle."
+msgstr ""
+
+#. module: hr_behavioral_assessment_cycle
+#. odoo-python
+#: code:addons/hr_behavioral_assessment_cycle/models/cycle.py:0
+#: model:ir.model,name:hr_behavioral_assessment_cycle.model_hr_behavioral_assessment_assessment
+msgid "Behavioral Assessment"
+msgstr ""
+
+#. module: hr_behavioral_assessment_cycle
+#: model:ir.model,name:hr_behavioral_assessment_cycle.model_hr_behavioral_assessment_cycle
+msgid "Behavioral Assessment Cycle"
+msgstr ""
+
+#. module: hr_behavioral_assessment_cycle
+#: model:ir.model,name:hr_behavioral_assessment_cycle.model_hr_behavioral_assessment_questionary
+msgid "Behavioral Assessment Questionary"
+msgstr ""
+
+#. module: hr_behavioral_assessment_cycle
+#: model:ir.model,name:hr_behavioral_assessment_cycle.model_hr_behavioral_assessment_result
+msgid "Behavioral Assessment Result"
+msgstr ""
+
+#. module: hr_behavioral_assessment_cycle
+#: model_terms:ir.ui.view,arch_db:hr_behavioral_assessment_cycle.cycle_view_form
+msgid "Close Cycle"
+msgstr ""
+
+#. module: hr_behavioral_assessment_cycle
+#: model_terms:ir.ui.view,arch_db:hr_behavioral_assessment_cycle.cycle_view_form
+msgid "Close the cycle? No more answers will be accepted."
+msgstr ""
+
+#. module: hr_behavioral_assessment_cycle
+#: model:ir.model.fields.selection,name:hr_behavioral_assessment_cycle.selection__hr_behavioral_assessment_cycle__state__closed
+msgid "Closed"
+msgstr ""
+
+#. module: hr_behavioral_assessment_cycle
+#: model:ir.model.fields,help:hr_behavioral_assessment_cycle.field_hr_behavioral_assessment_cycle__adherence_rate
+msgid "Concluded assessments over those sent, for the whole cycle."
+msgstr ""
+
+#. module: hr_behavioral_assessment_cycle
+#: model:ir.model.fields,help:hr_behavioral_assessment_cycle.field_hr_behavioral_assessment_cycle__adherence_html
+msgid "Concluded assessments over those sent, per questionary of this cycle."
+msgstr ""
+
+#. module: hr_behavioral_assessment_cycle
+#: model:ir.model.fields,field_description:hr_behavioral_assessment_cycle.field_hr_behavioral_assessment_cycle__create_uid
+msgid "Created by"
+msgstr ""
+
+#. module: hr_behavioral_assessment_cycle
+#: model:ir.model.fields,field_description:hr_behavioral_assessment_cycle.field_hr_behavioral_assessment_cycle__create_date
+msgid "Created on"
+msgstr ""
+
+#. module: hr_behavioral_assessment_cycle
+#: model:ir.model.fields,field_description:hr_behavioral_assessment_cycle.field_hr_behavioral_assessment_assessment__cycle_id
+#: model:ir.model.fields,field_description:hr_behavioral_assessment_cycle.field_hr_behavioral_assessment_result__cycle_id
+#: model_terms:ir.ui.view,arch_db:hr_behavioral_assessment_cycle.assessment_view_search
+msgid "Cycle"
+msgstr ""
+
+#. module: hr_behavioral_assessment_cycle
+#: model:ir.actions.act_window,name:hr_behavioral_assessment_cycle.cycle_action
+#: model:ir.ui.menu,name:hr_behavioral_assessment_cycle.menu_hr_behavioral_assessment_cycles
+msgid "Cycles"
+msgstr ""
+
+#. module: hr_behavioral_assessment_cycle
+#: model:ir.model.fields,field_description:hr_behavioral_assessment_cycle.field_hr_behavioral_assessment_cycle__deadline
+msgid "Deadline"
+msgstr ""
+
+#. module: hr_behavioral_assessment_cycle
+#: model:ir.model.fields,field_description:hr_behavioral_assessment_cycle.field_hr_behavioral_assessment_cycle__display_name
+#: model:ir.model.fields,field_description:hr_behavioral_assessment_cycle.field_hr_behavioral_assessment_result__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: hr_behavioral_assessment_cycle
+#. odoo-python
+#: code:addons/hr_behavioral_assessment_cycle/models/cycle.py:0
+msgid "Done"
+msgstr ""
+
+#. module: hr_behavioral_assessment_cycle
+#: model:ir.model.fields,help:hr_behavioral_assessment_cycle.field_hr_behavioral_assessment_questionary__evaluate_upward
+msgid "Each employee answers about their direct manager."
+msgstr ""
+
+#. module: hr_behavioral_assessment_cycle
+#: model:ir.model.fields,help:hr_behavioral_assessment_cycle.field_hr_behavioral_assessment_questionary__evaluate_peers
+msgid "Each employee is answered by the colleagues with the same manager."
+msgstr ""
+
+#. module: hr_behavioral_assessment_cycle
+#: model:ir.model,name:hr_behavioral_assessment_cycle.model_hr_employee
+#: model:ir.model.fields,field_description:hr_behavioral_assessment_cycle.field_hr_behavioral_assessment_result__employee_id
+msgid "Employee"
+msgstr ""
+
+#. module: hr_behavioral_assessment_cycle
+#: model:ir.model.fields,field_description:hr_behavioral_assessment_cycle.field_hr_behavioral_assessment_questionary__evaluate_upward
+msgid "Employee evaluates manager"
+msgstr ""
+
+#. module: hr_behavioral_assessment_cycle
+#: model_terms:ir.ui.view,arch_db:hr_behavioral_assessment_cycle.questionary_view_form
+msgid "Evaluation Types"
+msgstr ""
+
+#. module: hr_behavioral_assessment_cycle
+#: model_terms:ir.ui.view,arch_db:hr_behavioral_assessment_cycle.cycle_view_form
+msgid "Generate Assessments"
+msgstr ""
+
+#. module: hr_behavioral_assessment_cycle
+#: model:ir.model.fields,help:hr_behavioral_assessment_cycle.field_hr_behavioral_assessment_result__team_score
+msgid "Hidden below the minimum number of responses set in the settings."
+msgstr ""
+
+#. module: hr_behavioral_assessment_cycle
+#: model:ir.model.fields,field_description:hr_behavioral_assessment_cycle.field_hr_behavioral_assessment_cycle__id
+#: model:ir.model.fields,field_description:hr_behavioral_assessment_cycle.field_hr_behavioral_assessment_result__id
+msgid "ID"
+msgstr ""
+
+#. module: hr_behavioral_assessment_cycle
+#: model:ir.model.fields,field_description:hr_behavioral_assessment_cycle.field_hr_behavioral_assessment_cycle__write_uid
+msgid "Last Updated by"
+msgstr ""
+
+#. module: hr_behavioral_assessment_cycle
+#: model:ir.model.fields,field_description:hr_behavioral_assessment_cycle.field_hr_behavioral_assessment_cycle__write_date
+msgid "Last Updated on"
+msgstr ""
+
+#. module: hr_behavioral_assessment_cycle
+#: model:ir.model.fields,field_description:hr_behavioral_assessment_cycle.field_hr_behavioral_assessment_result__manager_score
+msgid "Manager"
+msgstr ""
+
+#. module: hr_behavioral_assessment_cycle
+#: model:ir.model.fields,field_description:hr_behavioral_assessment_cycle.field_hr_behavioral_assessment_questionary__evaluate_manager
+msgid "Manager evaluates employee"
+msgstr ""
+
+#. module: hr_behavioral_assessment_cycle
+#: model:ir.model.fields,field_description:hr_behavioral_assessment_cycle.field_hr_behavioral_assessment_cycle__name
+msgid "Name"
+msgstr ""
+
+#. module: hr_behavioral_assessment_cycle
+#. odoo-python
+#: code:addons/hr_behavioral_assessment_cycle/models/cycle.py:0
+msgid "No questionary in this cycle."
+msgstr ""
+
+#. module: hr_behavioral_assessment_cycle
+#. odoo-python
+#: code:addons/hr_behavioral_assessment_cycle/models/cycle.py:0
+msgid "Only closed cycles can be released."
+msgstr ""
+
+#. module: hr_behavioral_assessment_cycle
+#. odoo-python
+#: code:addons/hr_behavioral_assessment_cycle/models/cycle.py:0
+msgid "Only open cycles can be closed."
+msgstr ""
+
+#. module: hr_behavioral_assessment_cycle
+#. odoo-python
+#: code:addons/hr_behavioral_assessment_cycle/models/cycle.py:0
+msgid "Only open cycles can generate assessments."
+msgstr ""
+
+#. module: hr_behavioral_assessment_cycle
+#. odoo-python
+#: code:addons/hr_behavioral_assessment_cycle/models/cycle.py:0
+msgid "Only open cycles can send assessments."
+msgstr ""
+
+#. module: hr_behavioral_assessment_cycle
+#: model:ir.model.fields.selection,name:hr_behavioral_assessment_cycle.selection__hr_behavioral_assessment_cycle__state__open
+msgid "Open"
+msgstr ""
+
+#. module: hr_behavioral_assessment_cycle
+#: model:ir.model.fields,help:hr_behavioral_assessment_cycle.field_hr_behavioral_assessment_cycle__state
+msgid ""
+"Open: people answer. Closed: no more answers, profiles computed. Released: "
+"results are visible and nothing can change any more."
+msgstr ""
+
+#. module: hr_behavioral_assessment_cycle
+#: model:ir.model.fields,field_description:hr_behavioral_assessment_cycle.field_hr_behavioral_assessment_questionary__evaluate_peers
+msgid "Peer evaluation"
+msgstr ""
+
+#. module: hr_behavioral_assessment_cycle
+#: model:ir.model.fields,field_description:hr_behavioral_assessment_cycle.field_hr_behavioral_assessment_cycle__questionary_ids
+msgid "Questionaries"
+msgstr ""
+
+#. module: hr_behavioral_assessment_cycle
+#. odoo-python
+#: code:addons/hr_behavioral_assessment_cycle/models/cycle.py:0
+#: model:ir.model.fields,field_description:hr_behavioral_assessment_cycle.field_hr_behavioral_assessment_result__questionary_id
+msgid "Questionary"
+msgstr ""
+
+#. module: hr_behavioral_assessment_cycle
+#: model:ir.model.fields,field_description:hr_behavioral_assessment_cycle.field_hr_behavioral_assessment_assessment__cycle_release_date
+#: model:ir.model.fields,field_description:hr_behavioral_assessment_cycle.field_hr_behavioral_assessment_cycle__release_date
+#: model:ir.model.fields,field_description:hr_behavioral_assessment_cycle.field_hr_behavioral_assessment_result__release_date
+msgid "Release Date"
+msgstr ""
+
+#. module: hr_behavioral_assessment_cycle
+#: model_terms:ir.ui.view,arch_db:hr_behavioral_assessment_cycle.cycle_view_form
+msgid "Release Results"
+msgstr ""
+
+#. module: hr_behavioral_assessment_cycle
+#: model_terms:ir.ui.view,arch_db:hr_behavioral_assessment_cycle.cycle_view_form
+msgid "Release the results? After that nothing in this cycle can be changed."
+msgstr ""
+
+#. module: hr_behavioral_assessment_cycle
+#: model:ir.model.fields.selection,name:hr_behavioral_assessment_cycle.selection__hr_behavioral_assessment_cycle__state__released
+msgid "Released"
+msgstr ""
+
+#. module: hr_behavioral_assessment_cycle
+#: model:ir.model.fields,field_description:hr_behavioral_assessment_cycle.field_hr_employee__behavioral_result_ids
+msgid "Results"
+msgstr ""
+
+#. module: hr_behavioral_assessment_cycle
+#: model:ir.actions.act_window,name:hr_behavioral_assessment_cycle.results_action
+#: model:ir.ui.menu,name:hr_behavioral_assessment_cycle.menu_hr_behavioral_assessment_results
+msgid "Results by Cycle"
+msgstr ""
+
+#. module: hr_behavioral_assessment_cycle
+#: model_terms:ir.ui.view,arch_db:hr_behavioral_assessment_cycle.hr_employee_view_form_behavioral
+msgid "Results by cycle"
+msgstr ""
+
+#. module: hr_behavioral_assessment_cycle
+#: model:ir.actions.act_window,name:hr_behavioral_assessment_cycle.assessment_panel_action
+#: model:ir.ui.menu,name:hr_behavioral_assessment_cycle.menu_hr_behavioral_assessment_panel
+msgid "Score Panel"
+msgstr ""
+
+#. module: hr_behavioral_assessment_cycle
+#: model:ir.model.fields,field_description:hr_behavioral_assessment_cycle.field_hr_behavioral_assessment_questionary__evaluate_self
+#: model:ir.model.fields,field_description:hr_behavioral_assessment_cycle.field_hr_behavioral_assessment_result__self_score
+msgid "Self-assessment"
+msgstr ""
+
+#. module: hr_behavioral_assessment_cycle
+#: model_terms:ir.ui.view,arch_db:hr_behavioral_assessment_cycle.cycle_view_form
+msgid "Send Drafts"
+msgstr ""
+
+#. module: hr_behavioral_assessment_cycle
+#. odoo-python
+#: code:addons/hr_behavioral_assessment_cycle/models/cycle.py:0
+msgid "Sent"
+msgstr ""
+
+#. module: hr_behavioral_assessment_cycle
+#: model:ir.model.fields,field_description:hr_behavioral_assessment_cycle.field_hr_behavioral_assessment_cycle__date_start
+msgid "Start"
+msgstr ""
+
+#. module: hr_behavioral_assessment_cycle
+#: model:ir.model.fields,field_description:hr_behavioral_assessment_cycle.field_hr_behavioral_assessment_cycle__state
+msgid "State"
+msgstr ""
+
+#. module: hr_behavioral_assessment_cycle
+#: model:ir.model.fields,field_description:hr_behavioral_assessment_cycle.field_hr_behavioral_assessment_result__team_score
+msgid "Team"
+msgstr ""
+
+#. module: hr_behavioral_assessment_cycle
+#: model:ir.model.fields,field_description:hr_behavioral_assessment_cycle.field_hr_behavioral_assessment_result__team_count
+msgid "Team Count"
+msgstr ""
+
+#. module: hr_behavioral_assessment_cycle
+#: model_terms:ir.ui.view,arch_db:hr_behavioral_assessment_cycle.hr_employee_view_form_behavioral
+msgid ""
+"Team results appear only with enough responses (set in\n"
+"                    Behavioral Assessment settings), to keep respondents anonymous."
+msgstr ""
+
+#. module: hr_behavioral_assessment_cycle
+#: model:ir.model.fields,help:hr_behavioral_assessment_cycle.field_hr_behavioral_assessment_questionary__evaluate_manager
+msgid "The direct manager answers about each employee."
+msgstr ""
+
+#. module: hr_behavioral_assessment_cycle
+#. odoo-python
+#: code:addons/hr_behavioral_assessment_cycle/models/assessment.py:0
+msgid "The results of a released cycle can no longer be changed."
+msgstr ""
+
+#. module: hr_behavioral_assessment_cycle
+#. odoo-python
+#: code:addons/hr_behavioral_assessment_cycle/models/cycle.py:0
+msgid "Total"
+msgstr ""
