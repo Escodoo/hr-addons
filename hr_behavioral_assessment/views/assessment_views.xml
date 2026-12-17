@@ -1,0 +1,181 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 Escodoo
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <record id="assessment_view_list" model="ir.ui.view">
+        <field name="name">hr.behavioral.assessment.assessment.list</field>
+        <field name="model">hr_behavioral_assessment.assessment</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="questionary_id" />
+                <field name="employee_id" />
+                <field name="respondent_id" />
+                <field name="deadline" />
+                <field name="state" />
+            </list>
+        </field>
+    </record>
+
+    <record id="assessment_view_form" model="ir.ui.view">
+        <field name="name">hr.behavioral.assessment.assessment.form</field>
+        <field name="model">hr_behavioral_assessment.assessment</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button
+                        name="action_send"
+                        type="object"
+                        string="Send"
+                        invisible="state != 'draft'"
+                    />
+                    <button
+                        name="action_compute_profile"
+                        type="object"
+                        string="Compute Profile"
+                        invisible="state not in ['sent', 'in_progress', 'answered']"
+                    />
+                    <button
+                        name="action_cancel"
+                        type="object"
+                        string="Cancel"
+                        invisible="state not in ['draft', 'sent', 'in_progress']"
+                    />
+                    <field name="state" widget="statusbar" />
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name" />
+                            <field name="questionary_id" readonly="state != 'draft'" />
+                            <field name="employee_id" readonly="state != 'draft'" />
+                            <field
+                                name="respondent_id"
+                                required="1"
+                                readonly="state != 'draft'"
+                            />
+                            <field
+                                name="evaluation_type"
+                                required="1"
+                                readonly="state != 'draft'"
+                            />
+                        </group>
+                        <group>
+                            <field name="responsible_id" />
+                            <field name="deadline" />
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Answers" name="answers">
+                            <field name="answer_ids">
+                                <list editable="bottom">
+                                    <field
+                                        name="question_id"
+                                        domain="[('questionary_id', '=', parent.questionary_id)]"
+                                    />
+                                    <field name="value" />
+                                    <field name="value_text" />
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Profile" name="profile">
+                            <field name="profile_id" readonly="1" />
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="assessment_view_search" model="ir.ui.view">
+        <field name="name">hr.behavioral.assessment.assessment.search</field>
+        <field name="model">hr_behavioral_assessment.assessment</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name" string="Reference" />
+                <field name="employee_id" />
+                <field name="respondent_id" />
+                <field name="questionary_id" />
+                <field name="leader_id" />
+                <field name="job_id" />
+                <filter
+                    name="filter_last"
+                    string="Last assessment only"
+                    domain="[('is_last', '=', True)]"
+                />
+                <separator />
+                <filter
+                    name="filter_draft"
+                    string="Draft"
+                    domain="[('state', '=', 'draft')]"
+                />
+                <filter
+                    name="filter_pending"
+                    string="Pending"
+                    domain="[('state', 'in', ['sent', 'in_progress'])]"
+                />
+                <filter
+                    name="filter_done"
+                    string="Done"
+                    domain="[('state', '=', 'done')]"
+                />
+                <separator />
+                <filter
+                    name="filter_self"
+                    string="Self-assessment"
+                    domain="[('evaluation_type', '=', 'self')]"
+                />
+                <filter
+                    name="filter_manager"
+                    string="Manager evaluates employee"
+                    domain="[('evaluation_type', '=', 'manager')]"
+                />
+                <filter
+                    name="filter_upward"
+                    string="Employee evaluates manager"
+                    domain="[('evaluation_type', '=', 'upward')]"
+                />
+                <filter
+                    name="filter_peers"
+                    string="Peer evaluation"
+                    domain="[('evaluation_type', '=', 'peers')]"
+                />
+                <group expand="0" string="Group By">
+                    <filter
+                        name="group_employee"
+                        string="Employee"
+                        context="{'group_by': 'employee_id'}"
+                    />
+                    <filter
+                        name="group_respondent"
+                        string="Respondent"
+                        context="{'group_by': 'respondent_id'}"
+                    />
+                    <filter
+                        name="group_questionary"
+                        string="Questionary"
+                        context="{'group_by': 'questionary_id'}"
+                    />
+                    <filter
+                        name="group_evaluation_type"
+                        string="Evaluation Type"
+                        context="{'group_by': 'evaluation_type'}"
+                    />
+                    <filter
+                        name="group_state"
+                        string="State"
+                        context="{'group_by': 'state'}"
+                    />
+                    <filter
+                        name="group_leader"
+                        string="Leader"
+                        context="{'group_by': 'leader_id'}"
+                    />
+                    <filter
+                        name="group_job"
+                        string="Job"
+                        context="{'group_by': 'job_id'}"
+                    />
+                </group>
+            </search>
+        </field>
+    </record>
+</odoo>

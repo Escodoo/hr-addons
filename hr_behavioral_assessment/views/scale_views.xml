@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 Escodoo
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <record id="scale_view_list" model="ir.ui.view">
+        <field name="name">hr.behavioral.assessment.scale.list</field>
+        <field name="model">hr_behavioral_assessment.scale</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name" />
+                <field name="min_value" />
+                <field name="max_value" />
+            </list>
+        </field>
+    </record>
+
+    <record id="scale_view_form" model="ir.ui.view">
+        <field name="name">hr.behavioral.assessment.scale.form</field>
+        <field name="model">hr_behavioral_assessment.scale</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="name" />
+                        <group>
+                            <field name="min_value" />
+                            <field name="max_value" />
+                        </group>
+                        <field name="min_label" />
+                        <field name="max_label" />
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+</odoo>

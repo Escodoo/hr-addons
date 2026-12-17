@@ -1,0 +1,677 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* hr_behavioral_assessment
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-17 02:00+0000\n"
+"Last-Translator: \n"
+"Language-Team: Portuguese (Brazil)\n"
+"Language: pt_BR\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#. module: hr_behavioral_assessment
+#. odoo-python
+#: code:addons/hr_behavioral_assessment/models/assessment.py:0
+msgid ""
+"%(name)s cannot answer this questionary: their job is not one of the "
+"respondent jobs of the questionary."
+msgstr ""
+"%(name)s não pode responder este questionário: o cargo da pessoa não está "
+"entre os cargos respondentes do questionário."
+
+#. module: hr_behavioral_assessment
+#: model:ir.model.constraint,message:hr_behavioral_assessment.constraint_hr_behavioral_assessment_answer_assessment_question_unique
+msgid "A question can be answered only once in each assessment."
+msgstr "Cada pergunta só pode ser respondida uma vez em cada avaliação."
+
+#. module: hr_behavioral_assessment
+#: model:ir.model,name:hr_behavioral_assessment.model_res_groups
+msgid "Access Groups"
+msgstr "Grupos de acesso"
+
+#. module: hr_behavioral_assessment
+#: model:ir.model.fields,field_description:hr_behavioral_assessment.field_hr_behavioral_assessment_questionary__active
+msgid "Active"
+msgstr "Ativo"
+
+#. module: hr_behavioral_assessment
+#: model_terms:ir.ui.view,arch_db:hr_behavioral_assessment.res_config_settings_view_form
+msgid "Anonymity"
+msgstr "Anonimato"
+
+#. module: hr_behavioral_assessment
+#: model:ir.model,name:hr_behavioral_assessment.model_hr_behavioral_assessment_scale
+msgid "Answer Scale"
+msgstr "Régua de Resposta"
+
+#. module: hr_behavioral_assessment
+#: model:ir.actions.act_window,name:hr_behavioral_assessment.scale_action
+#: model:ir.ui.menu,name:hr_behavioral_assessment.menu_hr_behavioral_assessment_scale
+msgid "Answer Scales"
+msgstr "Réguas de Resposta"
+
+#. module: hr_behavioral_assessment
+#: model:ir.model.fields.selection,name:hr_behavioral_assessment.selection__hr_behavioral_assessment_assessment__state__answered
+msgid "Answered"
+msgstr "Respondida"
+
+#. module: hr_behavioral_assessment
+#: model:ir.model.fields,field_description:hr_behavioral_assessment.field_hr_behavioral_assessment_assessment__answer_ids
+#: model_terms:ir.ui.view,arch_db:hr_behavioral_assessment.assessment_view_form
+msgid "Answers"
+msgstr "Respostas"
+
+#. module: hr_behavioral_assessment
+#. odoo-python
+#: code:addons/hr_behavioral_assessment/models/answer.py:0
+msgid "Answers can no longer be changed for this assessment."
+msgstr "As respostas não podem mais ser alteradas nesta avaliação."
+
+#. module: hr_behavioral_assessment
+#: model:ir.model.fields,field_description:hr_behavioral_assessment.field_hr_behavioral_assessment_answer__assessment_id
+#: model:ir.model.fields,field_description:hr_behavioral_assessment.field_hr_behavioral_assessment_profile__assessment_id
+#: model:ir.model.fields,field_description:hr_behavioral_assessment.field_hr_behavioral_assessment_profile_topic__assessment_id
+msgid "Assessment"
+msgstr "Avaliação"
+
+#. module: hr_behavioral_assessment
+#: model:ir.model,name:hr_behavioral_assessment.model_hr_behavioral_assessment_answer
+msgid "Assessment Answer"
+msgstr "Resposta da Avaliação"
+
+#. module: hr_behavioral_assessment
+#: model:ir.model,name:hr_behavioral_assessment.model_hr_behavioral_assessment_profile
+msgid "Assessment Profile"
+msgstr "Perfil da Avaliação"
+
+#. module: hr_behavioral_assessment
+#: model:ir.model,name:hr_behavioral_assessment.model_hr_behavioral_assessment_question
+msgid "Assessment Question"
+msgstr "Pergunta da Avaliação"
+
+#. module: hr_behavioral_assessment
+#: model:ir.model,name:hr_behavioral_assessment.model_hr_behavioral_assessment_topic
+msgid "Assessment Topic"
+msgstr "Tópico da Avaliação"
+
+#. module: hr_behavioral_assessment
+#: model:ir.actions.act_window,name:hr_behavioral_assessment.assessment_action
+#: model:ir.ui.menu,name:hr_behavioral_assessment.menu_hr_behavioral_assessment_assessment
+msgid "Assessments"
+msgstr "Avaliações"
+
+#. module: hr_behavioral_assessment
+#: model:ir.model.fields,help:hr_behavioral_assessment.field_hr_employee__behavioral_assessment_ids
+msgid "Assessments made about this employee."
+msgstr "Avaliações feitas sobre este funcionário."
+
+#. module: hr_behavioral_assessment
+#. odoo-python
+#: code:addons/hr_behavioral_assessment/models/hr_employee.py:0
+msgid "Assessments of %(name)s"
+msgstr "Avaliações de %(name)s"
+
+#. module: hr_behavioral_assessment
+#: model:ir.model.fields,help:hr_behavioral_assessment.field_hr_employee__behavioral_direct_assessment_ids
+msgid ""
+"Assessments whose respondent is shown by name: self-assessment and the "
+"manager's evaluation."
+msgstr ""
+"Avaliações cujo respondente aparece pelo nome: autoavaliação e avaliação do "
+"gestor."
+
+#. module: hr_behavioral_assessment
+#: model:ir.model,name:hr_behavioral_assessment.model_hr_behavioral_assessment_assessment
+#: model:ir.ui.menu,name:hr_behavioral_assessment.menu_hr_behavioral_assessment_root
+#: model_terms:ir.ui.view,arch_db:hr_behavioral_assessment.hr_employee_view_form_behavioral
+#: model_terms:ir.ui.view,arch_db:hr_behavioral_assessment.res_config_settings_view_form
+msgid "Behavioral Assessment"
+msgstr "Avaliação Comportamental"
+
+#. module: hr_behavioral_assessment
+#: model:ir.model,name:hr_behavioral_assessment.model_hr_behavioral_assessment_questionary
+msgid "Behavioral Assessment Questionary"
+msgstr "Questionário de avaliação comportamental"
+
+#. module: hr_behavioral_assessment
+#: model:res.groups,name:hr_behavioral_assessment.group_hr_behavioral_assessment_user
+msgid "Behavioral Assessment: Evaluator"
+msgstr "Avaliação Comportamental: Avaliador"
+
+#. module: hr_behavioral_assessment
+#: model:res.groups,name:hr_behavioral_assessment.group_hr_behavioral_assessment_manager
+msgid "Behavioral Assessment: Manager"
+msgstr "Avaliação Comportamental: Gestor"
+
+#. module: hr_behavioral_assessment
+#: model:ir.model.fields,field_description:hr_behavioral_assessment.field_hr_employee__behavioral_assessment_ids
+msgid "Behavioral Assessments"
+msgstr "Avaliações comportamentais"
+
+#. module: hr_behavioral_assessment
+#: model_terms:ir.ui.view,arch_db:hr_behavioral_assessment.assessment_view_form
+msgid "Cancel"
+msgstr "Cancelar"
+
+#. module: hr_behavioral_assessment
+#: model:ir.model.fields.selection,name:hr_behavioral_assessment.selection__hr_behavioral_assessment_assessment__state__cancelled
+msgid "Cancelled"
+msgstr "Cancelada"
+
+#. module: hr_behavioral_assessment
+#: model:ir.model.fields,field_description:hr_behavioral_assessment.field_hr_behavioral_assessment_questionary__code
+msgid "Code"
+msgstr "Código"
+
+#. module: hr_behavioral_assessment
+#: model:ir.model,name:hr_behavioral_assessment.model_res_company
+msgid "Companies"
+msgstr "Empresas"
+
+#. module: hr_behavioral_assessment
+#: model_terms:ir.ui.view,arch_db:hr_behavioral_assessment.assessment_view_form
+msgid "Compute Profile"
+msgstr "Calcular Perfil"
+
+#. module: hr_behavioral_assessment
+#: model:ir.model.fields,field_description:hr_behavioral_assessment.field_hr_behavioral_assessment_assessment__date_done
+msgid "Concluded On"
+msgstr "Concluída em"
+
+#. module: hr_behavioral_assessment
+#: model:ir.model,name:hr_behavioral_assessment.model_res_config_settings
+msgid "Config Settings"
+msgstr "Configurações"
+
+#. module: hr_behavioral_assessment
+#: model:ir.model.fields,field_description:hr_behavioral_assessment.field_hr_behavioral_assessment_answer__create_uid
+#: model:ir.model.fields,field_description:hr_behavioral_assessment.field_hr_behavioral_assessment_assessment__create_uid
+#: model:ir.model.fields,field_description:hr_behavioral_assessment.field_hr_behavioral_assessment_profile__create_uid
+#: model:ir.model.fields,field_description:hr_behavioral_assessment.field_hr_behavioral_assessment_profile_topic__create_uid
+#: model:ir.model.fields,field_description:hr_behavioral_assessment.field_hr_behavioral_assessment_question__create_uid
+#: model:ir.model.fields,field_description:hr_behavioral_assessment.field_hr_behavioral_assessment_questionary__create_uid
+#: model:ir.model.fields,field_description:hr_behavioral_assessment.field_hr_behavioral_assessment_scale__create_uid
+#: model:ir.model.fields,field_description:hr_behavioral_assessment.field_hr_behavioral_assessment_topic__create_uid
+msgid "Created by"
+msgstr "Criado por"
+
+#. module: hr_behavioral_assessment
+#: model:ir.model.fields,field_description:hr_behavioral_assessment.field_hr_behavioral_assessment_answer__create_date
+#: model:ir.model.fields,field_description:hr_behavioral_assessment.field_hr_behavioral_assessment_assessment__create_date
+#: model:ir.model.fields,field_description:hr_behavioral_assessment.field_hr_behavioral_assessment_profile__create_date
+#: model:ir.model.fields,field_description:hr_behavioral_assessment.field_hr_behavioral_assessment_profile_topic__create_date
+#: model:ir.model.fields,field_description:hr_behavioral_assessment.field_hr_behavioral_assessment_question__create_date
+#: model:ir.model.fields,field_description:hr_behavioral_assessment.field_hr_behavioral_assessment_questionary__create_date
+#: model:ir.model.fields,field_description:hr_behavioral_assessment.field_hr_behavioral_assessment_scale__create_date
+#: model:ir.model.fields,field_description:hr_behavioral_assessment.field_hr_behavioral_assessment_topic__create_date
+msgid "Created on"
+msgstr "Criado em"
+
+#. module: hr_behavioral_assessment
+#: model:ir.model.fields,field_description:hr_behavioral_assessment.field_hr_behavioral_assessment_assessment__deadline
+msgid "Deadline"
+msgstr "Prazo"
+
+#. module: hr_behavioral_assessment
+#: model:ir.model.fields,field_description:hr_behavioral_assessment.field_hr_behavioral_assessment_questionary__description
+msgid "Description"
+msgstr "Descrição"
+
+#. module: hr_behavioral_assessment
+#: model_terms:ir.ui.view,arch_db:hr_behavioral_assessment.questionary_view_form
+msgid "Description / Notes"
+msgstr "Descrição / Observações"
+
+#. module: hr_behavioral_assessment
+#: model:ir.model.fields,field_description:hr_behavioral_assessment.field_hr_behavioral_assessment_answer__display_name
+#: model:ir.model.fields,field_description:hr_behavioral_assessment.field_hr_behavioral_assessment_assessment__display_name
+#: model:ir.model.fields,field_description:hr_behavioral_assessment.field_hr_behavioral_assessment_profile__display_name
+#: model:ir.model.fields,field_description:hr_behavioral_assessment.field_hr_behavioral_assessment_profile_topic__display_name
+#: model:ir.model.fields,field_description:hr_behavioral_assessment.field_hr_behavioral_assessment_question__display_name
+#: model:ir.model.fields,field_description:hr_behavioral_assessment.field_hr_behavioral_assessment_questionary__display_name
+#: model:ir.model.fields,field_description:hr_behavioral_assessment.field_hr_behavioral_assessment_scale__display_name
+#: model:ir.model.fields,field_description:hr_behavioral_assessment.field_hr_behavioral_assessment_topic__display_name
+msgid "Display Name"
+msgstr "Nome de Exibição"
+
+#. module: hr_behavioral_assessment
+#: model:ir.model.fields.selection,name:hr_behavioral_assessment.selection__hr_behavioral_assessment_assessment__state__done
+#: model_terms:ir.ui.view,arch_db:hr_behavioral_assessment.assessment_view_search
+msgid "Done"
+msgstr "Concluída"
+
+#. module: hr_behavioral_assessment
+#: model:ir.model.fields.selection,name:hr_behavioral_assessment.selection__hr_behavioral_assessment_assessment__state__draft
+#: model_terms:ir.ui.view,arch_db:hr_behavioral_assessment.assessment_view_search
+msgid "Draft"
+msgstr "Rascunho"
+
+#. module: hr_behavioral_assessment
+#: model:ir.model,name:hr_behavioral_assessment.model_hr_employee
+#: model:ir.model.fields,field_description:hr_behavioral_assessment.field_hr_behavioral_assessment_assessment__employee_id
+#: model_terms:ir.ui.view,arch_db:hr_behavioral_assessment.assessment_view_search
+msgid "Employee"
+msgstr "Funcionário"
+
+#. module: hr_behavioral_assessment
+#: model:ir.model.fields.selection,name:hr_behavioral_assessment.selection__hr_behavioral_assessment_assessment__evaluation_type__upward
+#: model_terms:ir.ui.view,arch_db:hr_behavioral_assessment.assessment_view_search
+msgid "Employee evaluates manager"
+msgstr "Funcionário avalia o gestor"
+
+#. module: hr_behavioral_assessment
+#: model:ir.model.fields,field_description:hr_behavioral_assessment.field_hr_behavioral_assessment_assessment__evaluation_type
+#: model:ir.model.fields,field_description:hr_behavioral_assessment.field_hr_behavioral_assessment_profile_topic__evaluation_type
+#: model_terms:ir.ui.view,arch_db:hr_behavioral_assessment.assessment_view_search
+msgid "Evaluation Type"
+msgstr "Tipo de avaliação"
+
+#. module: hr_behavioral_assessment
+#: model:ir.model.fields.selection,name:hr_behavioral_assessment.selection__hr_behavioral_assessment_question__type__free_text
+msgid "Free Text"
+msgstr "Texto Livre"
+
+#. module: hr_behavioral_assessment
+#: model:ir.model.fields.selection,name:hr_behavioral_assessment.selection__hr_behavioral_assessment_questionary__type__generic
+msgid "Generic"
+msgstr "Genérico"
+
+#. module: hr_behavioral_assessment
+#: model_terms:ir.ui.view,arch_db:hr_behavioral_assessment.assessment_view_search
+#: model_terms:ir.ui.view,arch_db:hr_behavioral_assessment.question_view_compare_search
+msgid "Group By"
+msgstr "Agrupar por"
+
+#. module: hr_behavioral_assessment
+#: model:ir.model.fields,field_description:hr_behavioral_assessment.field_hr_behavioral_assessment_answer__id
+#: model:ir.model.fields,field_description:hr_behavioral_assessment.field_hr_behavioral_assessment_assessment__id
+#: model:ir.model.fields,field_description:hr_behavioral_assessment.field_hr_behavioral_assessment_profile__id
+#: model:ir.model.fields,field_description:hr_behavioral_assessment.field_hr_behavioral_assessment_profile_topic__id
+#: model:ir.model.fields,field_description:hr_behavioral_assessment.field_hr_behavioral_assessment_question__id
+#: model:ir.model.fields,field_description:hr_behavioral_assessment.field_hr_behavioral_assessment_questionary__id
+#: model:ir.model.fields,field_description:hr_behavioral_assessment.field_hr_behavioral_assessment_scale__id
+#: model:ir.model.fields,field_description:hr_behavioral_assessment.field_hr_behavioral_assessment_topic__id
+msgid "ID"
+msgstr "ID"
+
+#. module: hr_behavioral_assessment
+#: model:ir.model.fields.selection,name:hr_behavioral_assessment.selection__hr_behavioral_assessment_assessment__state__in_progress
+msgid "In Progress"
+msgstr "Em Andamento"
+
+#. module: hr_behavioral_assessment
+#: model:ir.model.fields,field_description:hr_behavioral_assessment.field_hr_behavioral_assessment_question__inverted
+msgid "Inverted"
+msgstr "Invertida"
+
+#. module: hr_behavioral_assessment
+#: model:ir.model.fields,field_description:hr_behavioral_assessment.field_hr_behavioral_assessment_assessment__job_id
+#: model_terms:ir.ui.view,arch_db:hr_behavioral_assessment.assessment_view_search
+msgid "Job"
+msgstr "Cargo"
+
+#. module: hr_behavioral_assessment
+#: model:ir.model.fields,field_description:hr_behavioral_assessment.field_hr_behavioral_assessment_assessment__is_last
+msgid "Last Assessment"
+msgstr "Última avaliação"
+
+#. module: hr_behavioral_assessment
+#: model:ir.model.fields,field_description:hr_behavioral_assessment.field_hr_behavioral_assessment_answer__write_uid
+#: model:ir.model.fields,field_description:hr_behavioral_assessment.field_hr_behavioral_assessment_assessment__write_uid
+#: model:ir.model.fields,field_description:hr_behavioral_assessment.field_hr_behavioral_assessment_profile__write_uid
+#: model:ir.model.fields,field_description:hr_behavioral_assessment.field_hr_behavioral_assessment_profile_topic__write_uid
+#: model:ir.model.fields,field_description:hr_behavioral_assessment.field_hr_behavioral_assessment_question__write_uid
+#: model:ir.model.fields,field_description:hr_behavioral_assessment.field_hr_behavioral_assessment_questionary__write_uid
+#: model:ir.model.fields,field_description:hr_behavioral_assessment.field_hr_behavioral_assessment_scale__write_uid
+#: model:ir.model.fields,field_description:hr_behavioral_assessment.field_hr_behavioral_assessment_topic__write_uid
+msgid "Last Updated by"
+msgstr "Última atualização por"
+
+#. module: hr_behavioral_assessment
+#: model:ir.model.fields,field_description:hr_behavioral_assessment.field_hr_behavioral_assessment_answer__write_date
+#: model:ir.model.fields,field_description:hr_behavioral_assessment.field_hr_behavioral_assessment_assessment__write_date
+#: model:ir.model.fields,field_description:hr_behavioral_assessment.field_hr_behavioral_assessment_profile__write_date
+#: model:ir.model.fields,field_description:hr_behavioral_assessment.field_hr_behavioral_assessment_profile_topic__write_date
+#: model:ir.model.fields,field_description:hr_behavioral_assessment.field_hr_behavioral_assessment_question__write_date
+#: model:ir.model.fields,field_description:hr_behavioral_assessment.field_hr_behavioral_assessment_questionary__write_date
+#: model:ir.model.fields,field_description:hr_behavioral_assessment.field_hr_behavioral_assessment_scale__write_date
+#: model:ir.model.fields,field_description:hr_behavioral_assessment.field_hr_behavioral_assessment_topic__write_date
+msgid "Last Updated on"
+msgstr "Última atualização em"
+
+#. module: hr_behavioral_assessment
+#: model_terms:ir.ui.view,arch_db:hr_behavioral_assessment.assessment_view_search
+msgid "Last assessment only"
+msgstr "Somente a última avaliação"
+
+#. module: hr_behavioral_assessment
+#: model:ir.model.fields,field_description:hr_behavioral_assessment.field_hr_behavioral_assessment_assessment__leader_id
+#: model_terms:ir.ui.view,arch_db:hr_behavioral_assessment.assessment_view_search
+msgid "Leader"
+msgstr "Liderança"
+
+#. module: hr_behavioral_assessment
+#: model:ir.model.fields.selection,name:hr_behavioral_assessment.selection__hr_behavioral_assessment_assessment__evaluation_type__manager
+#: model_terms:ir.ui.view,arch_db:hr_behavioral_assessment.assessment_view_search
+msgid "Manager evaluates employee"
+msgstr "Gestor avalia funcionário"
+
+#. module: hr_behavioral_assessment
+#: model:ir.model.fields,field_description:hr_behavioral_assessment.field_hr_behavioral_assessment_scale__max_label
+msgid "Max Label"
+msgstr "Rótulo Máximo"
+
+#. module: hr_behavioral_assessment
+#: model:ir.model.fields,field_description:hr_behavioral_assessment.field_hr_behavioral_assessment_scale__max_value
+msgid "Max Value"
+msgstr "Valor Máximo"
+
+#. module: hr_behavioral_assessment
+#. odoo-python
+#: code:addons/hr_behavioral_assessment/models/scale.py:0
+msgid "Maximum value must be greater than minimum value."
+msgstr "O valor máximo deve ser maior que o valor mínimo."
+
+#. module: hr_behavioral_assessment
+#: model:ir.model.fields,field_description:hr_behavioral_assessment.field_hr_behavioral_assessment_scale__min_label
+msgid "Min Label"
+msgstr "Rótulo Mínimo"
+
+#. module: hr_behavioral_assessment
+#: model:ir.model.fields,field_description:hr_behavioral_assessment.field_hr_behavioral_assessment_scale__min_value
+msgid "Min Value"
+msgstr "Valor Mínimo"
+
+#. module: hr_behavioral_assessment
+#: model:ir.model.fields,field_description:hr_behavioral_assessment.field_res_company__minimum_group_responses
+#: model:ir.model.fields,field_description:hr_behavioral_assessment.field_res_config_settings__minimum_group_responses
+msgid "Minimum Group Responses"
+msgstr "Mínimo de respostas por grupo"
+
+#. module: hr_behavioral_assessment
+#: model_terms:ir.ui.view,arch_db:hr_behavioral_assessment.res_config_settings_view_form
+msgid ""
+"Minimum responses before a team or peer average is shown. Lower values "
+"reduce anonymity."
+msgstr ""
+"Mínimo de respostas antes de mostrar a média da equipe ou dos pares. Valores "
+"menores reduzem o anonimato."
+
+#. module: hr_behavioral_assessment
+#: model:ir.model.fields,field_description:hr_behavioral_assessment.field_hr_behavioral_assessment_questionary__name
+#: model:ir.model.fields,field_description:hr_behavioral_assessment.field_hr_behavioral_assessment_scale__name
+#: model:ir.model.fields,field_description:hr_behavioral_assessment.field_hr_behavioral_assessment_topic__name
+msgid "Name"
+msgstr "Nome"
+
+#. module: hr_behavioral_assessment
+#: model:ir.model.fields.selection,name:hr_behavioral_assessment.selection__hr_behavioral_assessment_question__type__objective
+msgid "Objective"
+msgstr "Objetiva"
+
+#. module: hr_behavioral_assessment
+#: model:ir.model.fields,help:hr_behavioral_assessment.field_hr_behavioral_assessment_questionary__job_ids
+msgid ""
+"Only employees holding one of these jobs can answer this questionary. Leave "
+"empty to allow any job."
+msgstr ""
+"Somente funcionários com um destes cargos podem responder este questionário. "
+"Deixe vazio para permitir qualquer cargo."
+
+#. module: hr_behavioral_assessment
+#: model:ir.model.fields,field_description:hr_behavioral_assessment.field_hr_behavioral_assessment_assessment__overall_score
+#: model:ir.model.fields,field_description:hr_behavioral_assessment.field_hr_behavioral_assessment_profile__overall_score
+msgid "Overall Score"
+msgstr "Nota geral"
+
+#. module: hr_behavioral_assessment
+#: model:ir.model.fields.selection,name:hr_behavioral_assessment.selection__hr_behavioral_assessment_assessment__evaluation_type__peers
+#: model_terms:ir.ui.view,arch_db:hr_behavioral_assessment.assessment_view_search
+msgid "Peer evaluation"
+msgstr "Avaliação dos pares"
+
+#. module: hr_behavioral_assessment
+#: model_terms:ir.ui.view,arch_db:hr_behavioral_assessment.assessment_view_search
+msgid "Pending"
+msgstr "Pendente"
+
+#. module: hr_behavioral_assessment
+#: model:ir.model.fields,field_description:hr_behavioral_assessment.field_hr_behavioral_assessment_assessment__profile_id
+#: model:ir.model.fields,field_description:hr_behavioral_assessment.field_hr_behavioral_assessment_profile_topic__profile_id
+#: model_terms:ir.ui.view,arch_db:hr_behavioral_assessment.assessment_view_form
+msgid "Profile"
+msgstr "Perfil"
+
+#. module: hr_behavioral_assessment
+#: model:ir.model,name:hr_behavioral_assessment.model_hr_behavioral_assessment_profile_topic
+msgid "Profile Topic Score"
+msgstr "Pontuação do Tópico do Perfil"
+
+#. module: hr_behavioral_assessment
+#: model:ir.model.fields,field_description:hr_behavioral_assessment.field_hr_behavioral_assessment_answer__question_id
+msgid "Question"
+msgstr "Pergunta"
+
+#. module: hr_behavioral_assessment
+#: model:ir.actions.act_window,name:hr_behavioral_assessment.questionary_action
+#: model:ir.model.fields,field_description:hr_behavioral_assessment.field_hr_behavioral_assessment_assessment__questionary_id
+#: model:ir.model.fields,field_description:hr_behavioral_assessment.field_hr_behavioral_assessment_question__questionary_id
+#: model:ir.model.fields,field_description:hr_behavioral_assessment.field_hr_behavioral_assessment_topic__questionary_id
+#: model:ir.ui.menu,name:hr_behavioral_assessment.menu_hr_behavioral_assessment_questionary
+#: model_terms:ir.ui.view,arch_db:hr_behavioral_assessment.assessment_view_search
+#: model_terms:ir.ui.view,arch_db:hr_behavioral_assessment.question_view_compare_search
+msgid "Questionary"
+msgstr "Questionários"
+
+#. module: hr_behavioral_assessment
+#: model:ir.actions.act_window,name:hr_behavioral_assessment.question_compare_action
+#: model:ir.model.fields,field_description:hr_behavioral_assessment.field_hr_behavioral_assessment_topic__question_ids
+#: model:ir.ui.menu,name:hr_behavioral_assessment.menu_hr_behavioral_assessment_questions
+msgid "Questions"
+msgstr "Perguntas"
+
+#. module: hr_behavioral_assessment
+#: model:ir.model.fields,field_description:hr_behavioral_assessment.field_hr_behavioral_assessment_assessment__name
+#: model_terms:ir.ui.view,arch_db:hr_behavioral_assessment.assessment_view_search
+msgid "Reference"
+msgstr "Referência"
+
+#. module: hr_behavioral_assessment
+#: model:ir.ui.menu,name:hr_behavioral_assessment.menu_hr_behavioral_assessment_reports
+msgid "Reports"
+msgstr "Relatórios"
+
+#. module: hr_behavioral_assessment
+#: model:ir.model.fields,field_description:hr_behavioral_assessment.field_hr_behavioral_assessment_assessment__respondent_id
+#: model_terms:ir.ui.view,arch_db:hr_behavioral_assessment.assessment_view_search
+msgid "Respondent"
+msgstr "Respondente"
+
+#. module: hr_behavioral_assessment
+#: model:ir.model.fields,field_description:hr_behavioral_assessment.field_hr_behavioral_assessment_questionary__job_ids
+#: model_terms:ir.ui.view,arch_db:hr_behavioral_assessment.questionary_view_form
+msgid "Respondent Jobs"
+msgstr "Cargos respondentes"
+
+#. module: hr_behavioral_assessment
+#: model:ir.model.fields,field_description:hr_behavioral_assessment.field_hr_behavioral_assessment_assessment__responsible_id
+msgid "Responsible"
+msgstr "Responsável"
+
+#. module: hr_behavioral_assessment
+#: model:ir.model.fields,field_description:hr_behavioral_assessment.field_hr_behavioral_assessment_assessment__results_released
+msgid "Results Released"
+msgstr "Resultados liberados"
+
+#. module: hr_behavioral_assessment
+#: model:ir.model.fields,field_description:hr_behavioral_assessment.field_hr_behavioral_assessment_questionary__scale_id
+msgid "Scale"
+msgstr "Régua"
+
+#. module: hr_behavioral_assessment
+#: model:ir.model.fields,field_description:hr_behavioral_assessment.field_hr_behavioral_assessment_profile_topic__score
+msgid "Score"
+msgstr "Pontuação"
+
+#. module: hr_behavioral_assessment
+#: model:ir.model.fields,field_description:hr_behavioral_assessment.field_hr_employee__behavioral_direct_assessment_ids
+msgid "Self and Manager Assessments"
+msgstr "Autoavaliações e avaliações do gestor"
+
+#. module: hr_behavioral_assessment
+#: model:ir.model.fields.selection,name:hr_behavioral_assessment.selection__hr_behavioral_assessment_assessment__evaluation_type__self
+#: model_terms:ir.ui.view,arch_db:hr_behavioral_assessment.assessment_view_search
+msgid "Self-assessment"
+msgstr "Auto-avaliação"
+
+#. module: hr_behavioral_assessment
+#: model_terms:ir.ui.view,arch_db:hr_behavioral_assessment.hr_employee_view_form_behavioral
+msgid "Self-assessment and manager evaluation"
+msgstr "Autoavaliação e avaliação do gestor"
+
+#. module: hr_behavioral_assessment
+#: model_terms:ir.ui.view,arch_db:hr_behavioral_assessment.assessment_view_form
+msgid "Send"
+msgstr "Enviar"
+
+#. module: hr_behavioral_assessment
+#: model:ir.model.fields.selection,name:hr_behavioral_assessment.selection__hr_behavioral_assessment_assessment__state__sent
+msgid "Sent"
+msgstr "Enviada"
+
+#. module: hr_behavioral_assessment
+#: model:ir.model.fields,field_description:hr_behavioral_assessment.field_hr_behavioral_assessment_assessment__date_sent
+msgid "Sent On"
+msgstr "Enviada em"
+
+#. module: hr_behavioral_assessment
+#: model:ir.model.fields,field_description:hr_behavioral_assessment.field_hr_behavioral_assessment_question__sequence
+#: model:ir.model.fields,field_description:hr_behavioral_assessment.field_hr_behavioral_assessment_topic__sequence
+msgid "Sequence"
+msgstr "Sequência"
+
+#. module: hr_behavioral_assessment
+#: model:ir.model.fields,help:hr_behavioral_assessment.field_hr_behavioral_assessment_question__topic_weight
+#: model:ir.model.fields,help:hr_behavioral_assessment.field_hr_behavioral_assessment_topic__weight
+msgid ""
+"Share of the questionary's overall score. Topics of the same questionary "
+"should add up to 100%."
+msgstr ""
+"Peso do tópico na nota geral do questionário. Os tópicos de um mesmo "
+"questionário devem somar 100%."
+
+#. module: hr_behavioral_assessment
+#: model:ir.model.fields,field_description:hr_behavioral_assessment.field_hr_behavioral_assessment_assessment__state
+#: model_terms:ir.ui.view,arch_db:hr_behavioral_assessment.assessment_view_search
+msgid "State"
+msgstr "Estado"
+
+#. module: hr_behavioral_assessment
+#: model:ir.model.fields,help:hr_behavioral_assessment.field_res_company__minimum_group_responses
+#: model:ir.model.fields,help:hr_behavioral_assessment.field_res_config_settings__minimum_group_responses
+msgid ""
+"Team and peer averages are shown only with at least this many responses. "
+"Lower it to show averages with fewer people (less anonymity)."
+msgstr ""
+"Médias da equipe e dos pares só aparecem com pelo menos esta quantidade de "
+"respostas. Diminua para mostrar médias com menos pessoas (menos anonimato)."
+
+#. module: hr_behavioral_assessment
+#: model:ir.model.fields,field_description:hr_behavioral_assessment.field_hr_behavioral_assessment_question__text
+msgid "Text"
+msgstr "Texto"
+
+#. module: hr_behavioral_assessment
+#: model:ir.model.fields,field_description:hr_behavioral_assessment.field_hr_behavioral_assessment_answer__value_text
+msgid "Text Answer"
+msgstr "Resposta em Texto"
+
+#. module: hr_behavioral_assessment
+#. odoo-python
+#: code:addons/hr_behavioral_assessment/models/answer.py:0
+msgid "The answer must be between %(min)s and %(max)s."
+msgstr "A resposta deve estar entre %(min)s e %(max)s."
+
+#. module: hr_behavioral_assessment
+#: model:ir.model.fields,help:hr_behavioral_assessment.field_hr_behavioral_assessment_assessment__is_last
+msgid ""
+"The most recent concluded assessment of the employee for each evaluation "
+"type."
+msgstr ""
+"A avaliação concluída mais recente do funcionário em cada tipo de avaliação."
+
+#. module: hr_behavioral_assessment
+#. odoo-python
+#: code:addons/hr_behavioral_assessment/models/topic.py:0
+msgid "The topic weights of a questionary cannot add up to more than 100%."
+msgstr "Os pesos dos tópicos de um questionário não podem somar mais de 100%."
+
+#. module: hr_behavioral_assessment
+#: model:ir.model.fields,field_description:hr_behavioral_assessment.field_hr_behavioral_assessment_profile_topic__topic_id
+#: model:ir.model.fields,field_description:hr_behavioral_assessment.field_hr_behavioral_assessment_question__topic_id
+#: model_terms:ir.ui.view,arch_db:hr_behavioral_assessment.question_view_compare_search
+msgid "Topic"
+msgstr "Tópico"
+
+#. module: hr_behavioral_assessment
+#: model:ir.model.fields,field_description:hr_behavioral_assessment.field_hr_behavioral_assessment_profile__profile_topic_ids
+msgid "Topic Scores"
+msgstr "Pontuações do Tópico"
+
+#. module: hr_behavioral_assessment
+#: model:ir.model.fields,field_description:hr_behavioral_assessment.field_hr_behavioral_assessment_question__topic_weight
+msgid "Topic Weight (%)"
+msgstr "Peso do tópico (%)"
+
+#. module: hr_behavioral_assessment
+#. odoo-python
+#: code:addons/hr_behavioral_assessment/models/topic.py:0
+msgid "Topic weight cannot be negative."
+msgstr "O peso do tópico não pode ser negativo."
+
+#. module: hr_behavioral_assessment
+#: model:ir.model.fields,field_description:hr_behavioral_assessment.field_hr_behavioral_assessment_questionary__topic_ids
+#: model_terms:ir.ui.view,arch_db:hr_behavioral_assessment.questionary_view_form
+msgid "Topics"
+msgstr "Tópicos"
+
+#. module: hr_behavioral_assessment
+#: model:ir.model.fields,field_description:hr_behavioral_assessment.field_hr_behavioral_assessment_question__type
+#: model:ir.model.fields,field_description:hr_behavioral_assessment.field_hr_behavioral_assessment_questionary__type
+msgid "Type"
+msgstr "Tipo"
+
+#. module: hr_behavioral_assessment
+#: model:ir.model.fields,field_description:hr_behavioral_assessment.field_hr_behavioral_assessment_answer__value
+msgid "Value"
+msgstr "Valor"
+
+#. module: hr_behavioral_assessment
+#: model:ir.model.fields,field_description:hr_behavioral_assessment.field_hr_behavioral_assessment_topic__weight
+msgid "Weight (%)"
+msgstr "Peso (%)"
+
+#. module: hr_behavioral_assessment
+#: model:ir.model.fields,help:hr_behavioral_assessment.field_hr_behavioral_assessment_assessment__date_done
+msgid "When the answers were submitted and the profile computed."
+msgstr "Quando as respostas foram enviadas e a nota calculada."
+
+#. module: hr_behavioral_assessment
+#: model:ir.model.fields,help:hr_behavioral_assessment.field_hr_behavioral_assessment_assessment__results_released
+msgid ""
+"Whether the results of this assessment can be seen by the people involved. "
+"Other modules, such as evaluation cycles, can hold them back until a release."
+msgstr "Se os resultados desta avaliação podem ser vistos pelas pessoas envolvidas. Outros módulos, como os ciclos de avaliação, podem retê-los até uma liberação."
+
+#. module: hr_behavioral_assessment
+#: model:ir.model.fields,help:hr_behavioral_assessment.field_hr_behavioral_assessment_assessment__respondent_id
+msgid ""
+"Who answers the questionnaire. Set the employee for a self-assessment, or a "
+"different person for two-way feedback."
+msgstr "Quem responde ao questionário. Informe o colaborador para uma autoavaliação, ou outra pessoa para um feedback de duas vias."

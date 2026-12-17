@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 Escodoo
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <record id="profile_view_list" model="ir.ui.view">
+        <field name="name">hr.behavioral.assessment.profile.list</field>
+        <field name="model">hr_behavioral_assessment.profile</field>
+        <field name="arch" type="xml">
+            <list create="false" edit="false" delete="false">
+                <field name="assessment_id" />
+            </list>
+        </field>
+    </record>
+
+    <record id="profile_view_form" model="ir.ui.view">
+        <field name="name">hr.behavioral.assessment.profile.form</field>
+        <field name="model">hr_behavioral_assessment.profile</field>
+        <field name="arch" type="xml">
+            <form create="false" edit="false" delete="false">
+                <sheet>
+                    <group>
+                        <field name="assessment_id" readonly="1" />
+                        <field name="overall_score" />
+                    </group>
+                    <field name="profile_topic_ids">
+                        <list create="false" edit="false" delete="false">
+                            <field name="topic_id" />
+                            <field name="score" />
+                        </list>
+                    </field>
+                </sheet>
+            </form>
+        </field>
+    </record>
+</odoo>

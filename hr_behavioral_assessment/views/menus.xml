@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 Escodoo
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <record id="scale_action" model="ir.actions.act_window">
+        <field name="name">Answer Scales</field>
+        <field name="res_model">hr_behavioral_assessment.scale</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <record id="questionary_action" model="ir.actions.act_window">
+        <field name="name">Questionary</field>
+        <field name="res_model">hr_behavioral_assessment.questionary</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <record id="assessment_action" model="ir.actions.act_window">
+        <field name="name">Assessments</field>
+        <field name="res_model">hr_behavioral_assessment.assessment</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem
+        id="menu_hr_behavioral_assessment_root"
+        name="Behavioral Assessment"
+        groups="hr_behavioral_assessment.group_hr_behavioral_assessment_manager"
+        sequence="90"
+    />
+
+    <menuitem
+        id="menu_hr_behavioral_assessment_questionary"
+        name="Questionary"
+        parent="menu_hr_behavioral_assessment_root"
+        action="questionary_action"
+        sequence="10"
+    />
+
+    <menuitem
+        id="menu_hr_behavioral_assessment_questions"
+        name="Questions"
+        parent="menu_hr_behavioral_assessment_root"
+        action="question_compare_action"
+        groups="hr_behavioral_assessment.group_hr_behavioral_assessment_manager"
+        sequence="11"
+    />
+
+    <menuitem
+        id="menu_hr_behavioral_assessment_scale"
+        name="Answer Scales"
+        parent="menu_hr_behavioral_assessment_root"
+        action="scale_action"
+        sequence="20"
+    />
+
+    <menuitem
+        id="menu_hr_behavioral_assessment_assessment"
+        name="Assessments"
+        parent="menu_hr_behavioral_assessment_root"
+        action="assessment_action"
+        sequence="30"
+    />
+
+    <menuitem
+        id="menu_hr_behavioral_assessment_reports"
+        name="Reports"
+        parent="menu_hr_behavioral_assessment_root"
+        sequence="45"
+    />
+</odoo>

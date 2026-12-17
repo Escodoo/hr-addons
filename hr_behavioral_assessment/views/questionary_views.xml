@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 Escodoo
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <record id="questionary_view_list" model="ir.ui.view">
+        <field name="name">hr.behavioral.assessment.questionary.list</field>
+        <field name="model">hr_behavioral_assessment.questionary</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name" />
+                <field name="code" />
+                <field name="type" />
+                <field name="scale_id" />
+                <field name="active" />
+            </list>
+        </field>
+    </record>
+
+    <record id="questionary_view_form" model="ir.ui.view">
+        <field name="name">hr.behavioral.assessment.questionary.form</field>
+        <field name="model">hr_behavioral_assessment.questionary</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name" />
+                            <field name="code" />
+                            <field name="type" />
+                            <field name="active" />
+                        </group>
+                        <group>
+                            <field name="scale_id" />
+                        </group>
+                    </group>
+                    <label for="description" string="Description / Notes" />
+                    <field name="description" />
+                    <notebook>
+                        <page string="Respondent Jobs" name="jobs">
+                            <field name="job_ids" />
+                        </page>
+                        <page string="Topics" name="topics">
+                            <field name="topic_ids">
+                                <list>
+                                    <field name="sequence" widget="handle" />
+                                    <field name="name" />
+                                    <field name="weight" />
+                                </list>
+                                <form>
+                                    <group>
+                                        <field name="name" />
+                                        <field name="sequence" />
+                                        <field name="weight" />
+                                    </group>
+                                    <field name="question_ids">
+                                        <list editable="bottom">
+                                            <field name="sequence" widget="handle" />
+                                            <field name="text" />
+                                            <field name="type" />
+                                            <field name="inverted" />
+                                        </list>
+                                        <form>
+                                            <group>
+                                                <field name="text" />
+                                                <field name="type" />
+                                                <field name="sequence" />
+                                            </group>
+                                            <group>
+                                                <field name="inverted" />
+                                            </group>
+                                        </form>
+                                    </field>
+                                </form>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+</odoo>

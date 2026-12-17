@@ -1,0 +1,230 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 Escodoo
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <!-- Answer scales -->
+    <record id="demo_scale_likert4" model="hr_behavioral_assessment.scale">
+        <field name="name">Likert 1 to 4</field>
+        <field name="min_value">1</field>
+        <field name="max_value">4</field>
+        <field name="min_label">Strongly disagree</field>
+        <field name="max_label">Strongly agree</field>
+    </record>
+
+    <record id="demo_scale_010" model="hr_behavioral_assessment.scale">
+        <field name="name">Score 0 to 10</field>
+        <field name="min_value">0</field>
+        <field name="max_value">10</field>
+        <field name="min_label">Very low</field>
+        <field name="max_label">Excellent</field>
+    </record>
+
+    <!-- Questionary -->
+    <record id="demo_questionary" model="hr_behavioral_assessment.questionary">
+        <field name="name">Behavioral Profile — Generic</field>
+        <field name="code">PROF-GENERICO</field>
+        <field name="scale_id" ref="demo_scale_likert4" />
+        <field name="description">
+            Sample questionnaire to map communication, collaboration and
+            resilience.
+        </field>
+    </record>
+
+    <!-- Topics and questions -->
+    <record id="demo_topic_comunicacao" model="hr_behavioral_assessment.topic">
+        <field name="name">Communication</field>
+        <field name="sequence">10</field>
+        <field name="weight">30</field>
+        <field name="questionary_id" ref="demo_questionary" />
+    </record>
+    <record id="demo_topic_colaboracao" model="hr_behavioral_assessment.topic">
+        <field name="name">Collaboration</field>
+        <field name="sequence">20</field>
+        <field name="weight">20</field>
+        <field name="questionary_id" ref="demo_questionary" />
+    </record>
+    <record id="demo_topic_resiliencia" model="hr_behavioral_assessment.topic">
+        <field name="name">Resilience</field>
+        <field name="sequence">30</field>
+        <field name="weight">30</field>
+        <field name="questionary_id" ref="demo_questionary" />
+    </record>
+    <record id="demo_topic_feedback" model="hr_behavioral_assessment.topic">
+        <field name="name">Feedback</field>
+        <field name="sequence">40</field>
+        <field name="weight">20</field>
+        <field name="questionary_id" ref="demo_questionary" />
+    </record>
+
+    <record id="demo_q_com1" model="hr_behavioral_assessment.question">
+        <field name="text">I communicate clearly and objectively.</field>
+        <field name="topic_id" ref="demo_topic_comunicacao" />
+        <field name="sequence">10</field>
+    </record>
+    <record id="demo_q_com2" model="hr_behavioral_assessment.question">
+        <field name="text">I find it easy to speak in public.</field>
+        <field name="topic_id" ref="demo_topic_comunicacao" />
+        <field name="sequence">20</field>
+    </record>
+    <record id="demo_q_com3" model="hr_behavioral_assessment.question">
+        <field name="text">I avoid difficult conversations.</field>
+        <field name="topic_id" ref="demo_topic_comunicacao" />
+        <field name="sequence">30</field>
+        <field name="inverted">True</field>
+    </record>
+
+    <record id="demo_q_col1" model="hr_behavioral_assessment.question">
+        <field name="text">I work well in a team.</field>
+        <field name="topic_id" ref="demo_topic_colaboracao" />
+        <field name="sequence">10</field>
+    </record>
+    <record id="demo_q_col2" model="hr_behavioral_assessment.question">
+        <field name="text">I help colleagues when they need it.</field>
+        <field name="topic_id" ref="demo_topic_colaboracao" />
+        <field name="sequence">20</field>
+    </record>
+    <record id="demo_q_col3" model="hr_behavioral_assessment.question">
+        <field name="text">I prefer to work alone.</field>
+        <field name="topic_id" ref="demo_topic_colaboracao" />
+        <field name="sequence">30</field>
+        <field name="inverted">True</field>
+    </record>
+
+    <record id="demo_q_res1" model="hr_behavioral_assessment.question">
+        <field name="text">I stay calm under pressure.</field>
+        <field name="topic_id" ref="demo_topic_resiliencia" />
+        <field name="sequence">10</field>
+    </record>
+    <record id="demo_q_res2" model="hr_behavioral_assessment.question">
+        <field name="text">I persist in the face of obstacles.</field>
+        <field name="topic_id" ref="demo_topic_resiliencia" />
+        <field name="sequence">20</field>
+    </record>
+    <record id="demo_q_res3" model="hr_behavioral_assessment.question">
+        <field name="text">I am easily shaken by criticism.</field>
+        <field name="topic_id" ref="demo_topic_resiliencia" />
+        <field name="sequence">30</field>
+        <field name="inverted">True</field>
+    </record>
+
+    <record id="demo_q_fb1" model="hr_behavioral_assessment.question">
+        <field name="text">Describe how you handle changes at work.</field>
+        <field name="type">free_text</field>
+        <field name="topic_id" ref="demo_topic_feedback" />
+        <field name="sequence">10</field>
+    </record>
+
+    <!-- Portal users -->
+    <record
+        id="demo_user_maria"
+        model="res.users"
+        context="{'no_reset_password': True}"
+    >
+        <field name="name">Maria Souza</field>
+        <field name="login">maria</field>
+        <field name="password">maria</field>
+        <field name="groups_id" eval="[(4, ref('base.group_portal'))]" />
+    </record>
+    <record id="demo_user_joao" model="res.users" context="{'no_reset_password': True}">
+        <field name="name">João Pereira</field>
+        <field name="login">joao</field>
+        <field name="password">joao</field>
+        <field
+            name="groups_id"
+            eval="[
+                (4, ref('base.group_user')),
+                (4, ref('hr.group_hr_user')),
+                (4, ref('hr_behavioral_assessment.group_hr_behavioral_assessment_manager')),
+            ]"
+        />
+    </record>
+
+    <!-- Employees -->
+    <record id="demo_employee_joao" model="hr.employee">
+        <field name="name">João Pereira</field>
+        <field name="user_id" ref="demo_user_joao" />
+    </record>
+    <record id="demo_employee_maria" model="hr.employee">
+        <field name="name">Maria Souza</field>
+        <field name="user_id" ref="demo_user_maria" />
+        <field name="parent_id" ref="demo_employee_joao" />
+    </record>
+
+    <!-- Assessment with answers (answered) -->
+    <record id="demo_assessment_maria" model="hr_behavioral_assessment.assessment">
+        <field name="questionary_id" ref="demo_questionary" />
+        <field name="employee_id" ref="demo_employee_maria" />
+        <field name="respondent_id" ref="demo_employee_maria" />
+        <field name="responsible_id" ref="base.user_admin" />
+        <field name="state">answered</field>
+    </record>
+
+    <!-- Two-way: employee (Maria) evaluating the leader (João) -->
+    <record id="demo_assessment_joao" model="hr_behavioral_assessment.assessment">
+        <field name="questionary_id" ref="demo_questionary" />
+        <field name="employee_id" ref="demo_employee_joao" />
+        <field name="respondent_id" ref="demo_employee_maria" />
+        <field name="responsible_id" ref="base.user_admin" />
+        <field name="state">sent</field>
+    </record>
+
+    <!-- Pending self-assessment (Maria) -->
+    <record id="demo_assessment_maria_self" model="hr_behavioral_assessment.assessment">
+        <field name="questionary_id" ref="demo_questionary" />
+        <field name="employee_id" ref="demo_employee_maria" />
+        <field name="respondent_id" ref="demo_employee_maria" />
+        <field name="responsible_id" ref="base.user_admin" />
+        <field name="state">sent</field>
+    </record>
+
+    <record id="demo_answer_com1" model="hr_behavioral_assessment.answer">
+        <field name="assessment_id" ref="demo_assessment_maria" />
+        <field name="question_id" ref="demo_q_com1" />
+        <field name="value">4</field>
+    </record>
+    <record id="demo_answer_com2" model="hr_behavioral_assessment.answer">
+        <field name="assessment_id" ref="demo_assessment_maria" />
+        <field name="question_id" ref="demo_q_com2" />
+        <field name="value">3</field>
+    </record>
+    <record id="demo_answer_com3" model="hr_behavioral_assessment.answer">
+        <field name="assessment_id" ref="demo_assessment_maria" />
+        <field name="question_id" ref="demo_q_com3" />
+        <field name="value">2</field>
+    </record>
+    <record id="demo_answer_col1" model="hr_behavioral_assessment.answer">
+        <field name="assessment_id" ref="demo_assessment_maria" />
+        <field name="question_id" ref="demo_q_col1" />
+        <field name="value">4</field>
+    </record>
+    <record id="demo_answer_col2" model="hr_behavioral_assessment.answer">
+        <field name="assessment_id" ref="demo_assessment_maria" />
+        <field name="question_id" ref="demo_q_col2" />
+        <field name="value">3</field>
+    </record>
+    <record id="demo_answer_col3" model="hr_behavioral_assessment.answer">
+        <field name="assessment_id" ref="demo_assessment_maria" />
+        <field name="question_id" ref="demo_q_col3" />
+        <field name="value">1</field>
+    </record>
+    <record id="demo_answer_res1" model="hr_behavioral_assessment.answer">
+        <field name="assessment_id" ref="demo_assessment_maria" />
+        <field name="question_id" ref="demo_q_res1" />
+        <field name="value">4</field>
+    </record>
+    <record id="demo_answer_res2" model="hr_behavioral_assessment.answer">
+        <field name="assessment_id" ref="demo_assessment_maria" />
+        <field name="question_id" ref="demo_q_res2" />
+        <field name="value">3</field>
+    </record>
+    <record id="demo_answer_res3" model="hr_behavioral_assessment.answer">
+        <field name="assessment_id" ref="demo_assessment_maria" />
+        <field name="question_id" ref="demo_q_res3" />
+        <field name="value">2</field>
+    </record>
+    <record id="demo_answer_fb1" model="hr_behavioral_assessment.answer">
+        <field name="assessment_id" ref="demo_assessment_maria" />
+        <field name="question_id" ref="demo_q_fb1" />
+        <field name="value_text">I can adapt, but I prefer planned changes.</field>
+    </record>
+</odoo>

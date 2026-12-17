@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 Escodoo
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo noupdate="1">
+    <record id="seq_hr_behavioral_assessment_assessment" model="ir.sequence">
+        <field name="name">Behavioral Assessment</field>
+        <field name="code">hr_behavioral_assessment.assessment</field>
+        <field name="prefix">ASSESS/</field>
+        <field name="padding">5</field>
+        <field name="company_id" eval="False" />
+    </record>
+</odoo>

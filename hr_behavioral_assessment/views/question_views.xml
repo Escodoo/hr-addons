@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 Escodoo
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <record id="question_view_compare_list" model="ir.ui.view">
+        <field name="name">hr.behavioral.assessment.question.compare.list</field>
+        <field name="model">hr_behavioral_assessment.question</field>
+        <field name="arch" type="xml">
+            <list
+                class="o_hr_bha_question_list"
+                create="false"
+                edit="false"
+                delete="false"
+                export_xlsx="true"
+            >
+                <field name="questionary_id" />
+                <field name="topic_id" />
+                <field name="topic_weight" />
+                <field name="text" />
+                <field name="type" />
+                <field name="inverted" />
+            </list>
+        </field>
+    </record>
+
+    <record id="question_view_compare_search" model="ir.ui.view">
+        <field name="name">hr.behavioral.assessment.question.compare.search</field>
+        <field name="model">hr_behavioral_assessment.question</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="text" />
+                <field name="questionary_id" />
+                <field name="topic_id" />
+                <group expand="0" string="Group By">
+                    <filter
+                        name="group_questionary"
+                        string="Questionary"
+                        context="{'group_by': 'questionary_id'}"
+                    />
+                    <filter
+                        name="group_topic"
+                        string="Topic"
+                        context="{'group_by': 'topic_id'}"
+                    />
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="question_compare_action" model="ir.actions.act_window">
+        <field name="name">Questions</field>
+        <field name="res_model">hr_behavioral_assessment.question</field>
+        <field name="view_mode">list</field>
+        <field name="view_id" ref="question_view_compare_list" />
+        <field name="search_view_id" ref="question_view_compare_search" />
+        <field name="context">{}</field>
+    </record>
+</odoo>
