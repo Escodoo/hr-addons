@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 Escodoo
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <record id="assessment_view_list" model="ir.ui.view">
+        <field name="name">hr.behavioral.assessment.assessment.list.cycle</field>
+        <field name="model">hr_behavioral_assessment.assessment</field>
+        <field name="inherit_id" ref="hr_behavioral_assessment.assessment_view_list" />
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='questionary_id']" position="before">
+                <field name="cycle_id" />
+            </xpath>
+            <xpath expr="//field[@name='questionary_id']" position="after">
+                <field name="cycle_release_date" />
+            </xpath>
+        </field>
+    </record>
+
+    <record id="assessment_view_form" model="ir.ui.view">
+        <field name="name">hr.behavioral.assessment.assessment.form.cycle</field>
+        <field name="model">hr_behavioral_assessment.assessment</field>
+        <field name="inherit_id" ref="hr_behavioral_assessment.assessment_view_form" />
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='questionary_id']" position="after">
+                <field name="cycle_id" readonly="1" />
+            </xpath>
+            <xpath
+                expr="//field[@name='questionary_id'] | //field[@name='employee_id'] | //field[@name='respondent_id'] | //field[@name='evaluation_type']"
+                position="attributes"
+            >
+                <attribute name="readonly">state != 'draft' or cycle_id</attribute>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="assessment_view_search" model="ir.ui.view">
+        <field name="name">hr.behavioral.assessment.assessment.search.cycle</field>
+        <field name="model">hr_behavioral_assessment.assessment</field>
+        <field
+            name="inherit_id"
+            ref="hr_behavioral_assessment.assessment_view_search"
+        />
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='leader_id']" position="before">
+                <field name="cycle_id" />
+            </xpath>
+            <xpath expr="//filter[@name='group_evaluation_type']" position="before">
+                <filter
+                    name="group_cycle"
+                    string="Cycle"
+                    context="{'group_by': 'cycle_id'}"
+                />
+            </xpath>
+        </field>
+    </record>
+
+    <record id="assessment_view_pivot" model="ir.ui.view">
+        <field name="name">hr.behavioral.assessment.assessment.pivot</field>
+        <field name="model">hr_behavioral_assessment.assessment</field>
+        <field name="arch" type="xml">
+            <pivot>
+                <field name="questionary_id" type="row" />
+                <field name="evaluation_type" type="row" />
+                <field name="state" type="col" />
+                <field name="adherence" type="measure" />
+            </pivot>
+        </field>
+    </record>
+
+    <record id="assessment_view_results_pivot" model="ir.ui.view">
+        <field name="name">hr.behavioral.assessment.assessment.results.pivot</field>
+        <field name="model">hr_behavioral_assessment.assessment</field>
+        <field name="arch" type="xml">
+            <pivot>
+                <field name="employee_id" type="row" />
+                <field name="evaluation_type" type="row" />
+                <field name="cycle_id" type="col" />
+                <field name="cycle_release_date" type="col" />
+                <field name="overall_score" type="measure" />
+            </pivot>
+        </field>
+    </record>
+
+    <record id="assessment_panel_pivot" model="ir.ui.view">
+        <field name="name">hr.behavioral.assessment.assessment.panel.pivot</field>
+        <field name="model">hr_behavioral_assessment.assessment</field>
+        <field name="arch" type="xml">
+            <pivot>
+                <field name="cycle_id" type="row" />
+                <field name="evaluation_type" type="row" />
+                <field name="overall_score" type="measure" />
+            </pivot>
+        </field>
+    </record>
+
+    <record id="assessment_panel_action" model="ir.actions.act_window">
+        <field name="name">Score Panel</field>
+        <field name="res_model">hr_behavioral_assessment.assessment</field>
+        <field name="view_mode">pivot,list</field>
+        <field name="view_id" ref="assessment_panel_pivot" />
+        <field name="context">{"search_default_filter_last": 1}</field>
+    </record>
+</odoo>

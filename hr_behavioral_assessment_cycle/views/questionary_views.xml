@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 Escodoo
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <record id="questionary_view_form" model="ir.ui.view">
+        <field name="name">hr.behavioral.assessment.questionary.form.cycle</field>
+        <field name="model">hr_behavioral_assessment.questionary</field>
+        <field name="inherit_id" ref="hr_behavioral_assessment.questionary_view_form" />
+        <field name="arch" type="xml">
+            <xpath expr="//page[@name='jobs']" position="before">
+                <page string="Evaluation Types" name="evaluation_types">
+                    <group>
+                        <field name="evaluate_self" />
+                        <field name="evaluate_manager" />
+                        <field name="evaluate_upward" />
+                        <field name="evaluate_peers" />
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

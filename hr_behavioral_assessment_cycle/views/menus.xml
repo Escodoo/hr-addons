@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 Escodoo
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <record id="results_action" model="ir.actions.act_window">
+        <field name="name">Results by Cycle</field>
+        <field name="res_model">hr_behavioral_assessment.assessment</field>
+        <field name="view_mode">pivot</field>
+        <field name="view_id" ref="assessment_view_results_pivot" />
+        <field name="context">{'pivot_measures': ['overall_score']}</field>
+    </record>
+
+    <record id="adherence_action" model="ir.actions.act_window">
+        <field name="name">Adherence</field>
+        <field name="res_model">hr_behavioral_assessment.assessment</field>
+        <field name="view_mode">pivot,list,form</field>
+        <field name="view_id" ref="assessment_view_pivot" />
+        <field name="context">{'pivot_measures': ['adherence', '__count']}</field>
+    </record>
+
+    <menuitem
+        id="menu_hr_behavioral_assessment_cycles"
+        name="Cycles"
+        parent="hr_behavioral_assessment.menu_hr_behavioral_assessment_root"
+        action="cycle_action"
+        groups="hr_behavioral_assessment.group_hr_behavioral_assessment_manager"
+        sequence="15"
+    />
+
+    <menuitem
+        id="menu_hr_behavioral_assessment_panel"
+        name="Score Panel"
+        parent="hr_behavioral_assessment.menu_hr_behavioral_assessment_reports"
+        action="assessment_panel_action"
+        groups="hr_behavioral_assessment.group_hr_behavioral_assessment_manager"
+        sequence="5"
+    />
+
+    <menuitem
+        id="menu_hr_behavioral_assessment_results"
+        name="Results by Cycle"
+        parent="hr_behavioral_assessment.menu_hr_behavioral_assessment_reports"
+        action="results_action"
+        groups="hr_behavioral_assessment.group_hr_behavioral_assessment_manager"
+        sequence="5"
+    />
+
+    <menuitem
+        id="menu_hr_behavioral_assessment_adherence"
+        name="Adherence"
+        parent="hr_behavioral_assessment.menu_hr_behavioral_assessment_reports"
+        action="adherence_action"
+        sequence="10"
+    />
+</odoo>

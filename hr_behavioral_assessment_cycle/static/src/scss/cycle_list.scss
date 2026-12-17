@@ -1,0 +1,64 @@
+// Copyright 2026 Escodoo
+// License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
+
+// The list fills the screen. The numeric, date and state columns take a share
+// of the width (so they adapt to the screen), with a minimum for small screens.
+// The name column takes what is left.
+.o_hr_bha_cycle_list {
+    width: 100% !important;
+
+    .o_list_table {
+        width: 100% !important;
+    }
+
+    th[data-name="assessment_count"],
+    th[data-name="adherence_rate"],
+    th[data-name="release_date"],
+    th[data-name="state"],
+    td[name="assessment_count"],
+    td[name="adherence_rate"],
+    td[name="release_date"],
+    td[name="state"] {
+        width: 12% !important;
+        min-width: 110px;
+        white-space: nowrap;
+    }
+
+    th[data-name="name"],
+    td[name="name"] {
+        width: auto !important;
+    }
+}
+
+// Questions list: the same screen fill. The question text takes what is left.
+.o_hr_bha_question_list {
+    width: 100% !important;
+
+    .o_list_table {
+        width: 100% !important;
+    }
+
+    th[data-name="questionary_id"],
+    td[name="questionary_id"],
+    th[data-name="topic_id"],
+    td[name="topic_id"] {
+        width: 16% !important;
+        min-width: 110px;
+    }
+
+    th[data-name="topic_weight"],
+    td[name="topic_weight"],
+    th[data-name="type"],
+    td[name="type"],
+    th[data-name="inverted"],
+    td[name="inverted"] {
+        width: 10% !important;
+        min-width: 90px;
+        white-space: nowrap;
+    }
+
+    th[data-name="text"],
+    td[name="text"] {
+        width: auto !important;
+    }
+}

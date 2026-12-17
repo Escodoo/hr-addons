@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 Escodoo
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <record id="hr_employee_view_form_behavioral" model="ir.ui.view">
+        <field name="name">hr.employee.form.behavioral.assessment.cycle</field>
+        <field name="model">hr.employee</field>
+        <field
+            name="inherit_id"
+            ref="hr_behavioral_assessment.hr_employee_view_form_behavioral"
+        />
+        <field name="arch" type="xml">
+            <xpath expr="//page[@name='behavioral_assessment']/h5[1]" position="before">
+                <h5>Results by cycle</h5>
+                <field name="behavioral_result_ids" readonly="1">
+                    <list create="false" edit="false" delete="false">
+                        <field name="questionary_id" />
+                        <field name="cycle_id" />
+                        <field name="release_date" />
+                        <field name="self_score" />
+                        <field name="manager_score" />
+                        <field name="team_score" />
+                    </list>
+                </field>
+                <p class="text-muted">
+                    Team results appear only with enough responses (set in
+                    Behavioral Assessment settings), to keep respondents anonymous.
+                </p>
+            </xpath>
+        </field>
+    </record>
+</odoo>
