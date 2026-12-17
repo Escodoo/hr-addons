@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 Escodoo
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <menuitem
+        id="menu_hr_behavioral_assessment_job_average"
+        name="Average by Job"
+        parent="hr_behavioral_assessment.menu_hr_behavioral_assessment_reports"
+        action="job_average_action"
+        sequence="20"
+    />
+
+    <menuitem
+        id="menu_hr_behavioral_assessment_leader_scores"
+        name="Scores by Leader"
+        parent="hr_behavioral_assessment.menu_hr_behavioral_assessment_reports"
+        action="leader_scores_action"
+        groups="hr_behavioral_assessment.group_hr_behavioral_assessment_manager"
+        sequence="25"
+    />
+
+    <menuitem
+        id="menu_hr_behavioral_assessment_scores"
+        name="Scores by Employee"
+        parent="hr_behavioral_assessment.menu_hr_behavioral_assessment_reports"
+        action="employee_scores_action"
+        groups="hr_behavioral_assessment.group_hr_behavioral_assessment_manager"
+        sequence="30"
+    />
+</odoo>

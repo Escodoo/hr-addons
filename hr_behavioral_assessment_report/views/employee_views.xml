@@ -1,0 +1,166 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 Escodoo
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <record id="hr_employee_view_form_behavioral" model="ir.ui.view">
+        <field name="name">hr.employee.form.behavioral.assessment.report</field>
+        <field name="model">hr.employee</field>
+        <field
+            name="inherit_id"
+            ref="hr_behavioral_assessment.hr_employee_view_form_behavioral"
+        />
+        <field name="arch" type="xml">
+            <xpath expr="//page[@name='behavioral_assessment']/h5[1]" position="before">
+                <h5>Scores by topic</h5>
+                <field name="behavioral_topic_score_ids" readonly="1">
+                    <list create="false" edit="false" delete="false">
+                        <field name="topic_id" />
+                        <field name="evaluation_type" />
+                        <field name="assessment_id" />
+                        <field name="score" />
+                    </list>
+                </field>
+            </xpath>
+            <xpath expr="//page[@name='behavioral_assessment']" position="inside">
+                <h5 class="mt-4">Peer evaluation</h5>
+                <group>
+                    <field name="behavioral_peer_enough" invisible="1" />
+                    <field
+                        name="behavioral_peer_average"
+                        invisible="not behavioral_peer_enough"
+                    />
+                </group>
+                <h5 class="mt-4">Subordinate evaluation</h5>
+                <group>
+                    <field name="behavioral_upward_enough" invisible="1" />
+                    <field
+                        name="behavioral_upward_average"
+                        invisible="not behavioral_upward_enough"
+                    />
+                </group>
+                <p
+                    class="text-muted"
+                    invisible="behavioral_peer_enough and behavioral_upward_enough"
+                >
+                    Group results appear only with at least
+                    <field
+                    name="behavioral_min_responses"
+                    class="oe_inline"
+                    readonly="1"
+                />
+                    responses, to keep respondents anonymous.
+                </p>
+            </xpath>
+            <xpath expr="//page[@name='behavioral_assessment']" position="after">
+                <page
+                    string="Team"
+                    name="behavioral_team"
+                    invisible="not behavioral_can_see_team or not child_ids"
+                >
+                    <field name="child_ids" readonly="1">
+                        <list create="false" edit="false" delete="false">
+                            <field name="name" />
+                            <field name="job_id" />
+                            <field name="behavioral_score_count" />
+                            <field name="behavioral_score" />
+                        </list>
+                    </field>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="hr_employee_view_list_behavioral_score" model="ir.ui.view">
+        <field name="name">hr.employee.list.behavioral.score</field>
+        <field name="model">hr.employee</field>
+        <field name="arch" type="xml">
+            <list create="false" edit="false" delete="false">
+                <field name="name" />
+                <field name="department_id" />
+                <field name="parent_id" />
+                <field name="job_id" />
+                <field name="behavioral_score_count" />
+                <field name="behavioral_score" />
+                <field name="behavioral_self_score" />
+                <field name="behavioral_manager_score" />
+                <button
+                    name="action_view_assessments"
+                    type="object"
+                    string="Assessments"
+                    icon="fa-list"
+                />
+            </list>
+        </field>
+    </record>
+
+    <record id="hr_employee_search_behavioral_score" model="ir.ui.view">
+        <field name="name">hr.employee.search.behavioral.score</field>
+        <field name="model">hr.employee</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name" />
+                <field name="department_id" />
+                <field name="parent_id" string="Manager" />
+                <field name="job_id" />
+                <group expand="0" string="Group By">
+                    <filter
+                        name="group_department"
+                        string="Department"
+                        context="{'group_by': 'department_id'}"
+                    />
+                    <filter
+                        name="group_manager"
+                        string="Manager"
+                        context="{'group_by': 'parent_id'}"
+                    />
+                    <filter
+                        name="group_job"
+                        string="Job"
+                        context="{'group_by': 'job_id'}"
+                    />
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="hr_employee_view_list_behavioral_leader" model="ir.ui.view">
+        <field name="name">hr.employee.list.behavioral.leader</field>
+        <field name="model">hr.employee</field>
+        <field name="arch" type="xml">
+            <list create="false" edit="false" delete="false">
+                <field name="name" />
+                <field name="department_id" />
+                <field name="job_id" />
+                <field name="behavioral_team_count" />
+                <field name="behavioral_team_enough" column_invisible="True" />
+                <field
+                    name="behavioral_team_score"
+                    invisible="not behavioral_team_enough"
+                />
+                <button
+                    name="action_view_team"
+                    type="object"
+                    string="Team"
+                    icon="fa-users"
+                />
+            </list>
+        </field>
+    </record>
+
+    <record id="leader_scores_action" model="ir.actions.act_window">
+        <field name="name">Scores by Leader</field>
+        <field name="res_model">hr.employee</field>
+        <field name="view_mode">list</field>
+        <field name="view_id" ref="hr_employee_view_list_behavioral_leader" />
+        <field name="search_view_id" ref="hr_employee_search_behavioral_score" />
+        <field name="domain">[("child_ids", "!=", False)]</field>
+    </record>
+
+    <record id="employee_scores_action" model="ir.actions.act_window">
+        <field name="name">Scores by Employee</field>
+        <field name="res_model">hr.employee</field>
+        <field name="view_mode">list</field>
+        <field name="view_id" ref="hr_employee_view_list_behavioral_score" />
+        <field name="search_view_id" ref="hr_employee_search_behavioral_score" />
+    </record>
+</odoo>

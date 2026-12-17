@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 Escodoo
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <record id="job_view_list_behavioral" model="ir.ui.view">
+        <field name="name">hr.job.list.behavioral.assessment</field>
+        <field name="model">hr.job</field>
+        <field name="arch" type="xml">
+            <list create="false" edit="false" delete="false">
+                <field name="name" />
+                <field name="behavioral_count" />
+                <field name="behavioral_enough" column_invisible="True" />
+                <field name="behavioral_average" invisible="not behavioral_enough" />
+                <button
+                    name="action_view_employees"
+                    type="object"
+                    string="Employees"
+                    icon="fa-users"
+                />
+            </list>
+        </field>
+    </record>
+
+    <record id="job_average_action" model="ir.actions.act_window">
+        <field name="name">Average by Job</field>
+        <field name="res_model">hr.job</field>
+        <field name="view_mode">list</field>
+        <field name="view_id" ref="job_view_list_behavioral" />
+    </record>
+</odoo>

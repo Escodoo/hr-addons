@@ -1,0 +1,263 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* hr_behavioral_assessment_report
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-17 02:00+0000\n"
+"PO-Revision-Date: 2026-12-17 02:00+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: hr_behavioral_assessment_report
+#: model:ir.model.fields,field_description:hr_behavioral_assessment_report.field_hr_employee__behavioral_score_count
+#: model:ir.model.fields,field_description:hr_behavioral_assessment_report.field_hr_job__behavioral_count
+#: model_terms:ir.ui.view,arch_db:hr_behavioral_assessment_report.hr_employee_view_list_behavioral_score
+msgid "Assessments"
+msgstr ""
+
+#. module: hr_behavioral_assessment_report
+#: model:ir.model.fields,field_description:hr_behavioral_assessment_report.field_hr_job__behavioral_average
+msgid "Average Score"
+msgstr ""
+
+#. module: hr_behavioral_assessment_report
+#: model:ir.actions.act_window,name:hr_behavioral_assessment_report.job_average_action
+#: model:ir.ui.menu,name:hr_behavioral_assessment_report.menu_hr_behavioral_assessment_job_average
+msgid "Average by Job"
+msgstr ""
+
+#. module: hr_behavioral_assessment_report
+#: model:ir.model.fields,help:hr_behavioral_assessment_report.field_hr_employee__behavioral_manager_score
+msgid "Average of the concluded evaluations made by the manager."
+msgstr ""
+
+#. module: hr_behavioral_assessment_report
+#: model:ir.model.fields,help:hr_behavioral_assessment_report.field_hr_employee__behavioral_self_score
+msgid "Average of the concluded self-assessments of this employee."
+msgstr ""
+
+#. module: hr_behavioral_assessment_report
+#: model:ir.model.fields,help:hr_behavioral_assessment_report.field_hr_employee__behavioral_score
+msgid ""
+"Average overall score of the concluded assessments about this employee."
+msgstr ""
+
+#. module: hr_behavioral_assessment_report
+#: model:ir.model.fields,help:hr_behavioral_assessment_report.field_hr_job__behavioral_average
+msgid ""
+"Average overall score of the concluded assessments of this job. Hidden below"
+" the minimum number of assessments."
+msgstr ""
+
+#. module: hr_behavioral_assessment_report
+#: model:ir.model.fields,help:hr_behavioral_assessment_report.field_hr_employee__behavioral_team_score
+msgid ""
+"Average score of the scored direct reports. Hidden below the minimum number "
+"of scored members."
+msgstr ""
+
+#. module: hr_behavioral_assessment_report
+#: model:ir.model.fields,field_description:hr_behavioral_assessment_report.field_hr_employee__behavioral_can_see_team
+msgid "Behavioral Can See Team"
+msgstr ""
+
+#. module: hr_behavioral_assessment_report
+#: model:ir.model.fields,field_description:hr_behavioral_assessment_report.field_hr_job__behavioral_enough
+msgid "Behavioral Enough"
+msgstr ""
+
+#. module: hr_behavioral_assessment_report
+#: model:ir.model.fields,field_description:hr_behavioral_assessment_report.field_hr_employee__behavioral_min_responses
+msgid "Behavioral Min Responses"
+msgstr ""
+
+#. module: hr_behavioral_assessment_report
+#: model:ir.model.fields,field_description:hr_behavioral_assessment_report.field_hr_employee__behavioral_peer_enough
+msgid "Behavioral Peer Enough"
+msgstr ""
+
+#. module: hr_behavioral_assessment_report
+#: model:ir.model.fields,field_description:hr_behavioral_assessment_report.field_hr_employee__behavioral_team_enough
+msgid "Behavioral Team Enough"
+msgstr ""
+
+#. module: hr_behavioral_assessment_report
+#: model:ir.model.fields,field_description:hr_behavioral_assessment_report.field_hr_employee__behavioral_upward_enough
+msgid "Behavioral Upward Enough"
+msgstr ""
+
+#. module: hr_behavioral_assessment_report
+#: model:ir.model.fields,help:hr_behavioral_assessment_report.field_hr_employee__behavioral_score_count
+msgid "Concluded assessments about this employee, of any type."
+msgstr ""
+
+#. module: hr_behavioral_assessment_report
+#: model:ir.model.fields,help:hr_behavioral_assessment_report.field_hr_job__behavioral_count
+msgid "Concluded assessments of the employees holding this job."
+msgstr ""
+
+#. module: hr_behavioral_assessment_report
+#: model_terms:ir.ui.view,arch_db:hr_behavioral_assessment_report.hr_employee_search_behavioral_score
+msgid "Department"
+msgstr ""
+
+#. module: hr_behavioral_assessment_report
+#: model:ir.model.fields,help:hr_behavioral_assessment_report.field_hr_employee__behavioral_team_count
+msgid "Direct reports with at least one concluded assessment."
+msgstr ""
+
+#. module: hr_behavioral_assessment_report
+#: model:ir.model,name:hr_behavioral_assessment_report.model_hr_employee
+msgid "Employee"
+msgstr ""
+
+#. module: hr_behavioral_assessment_report
+#: model_terms:ir.ui.view,arch_db:hr_behavioral_assessment_report.job_view_list_behavioral
+msgid "Employees"
+msgstr ""
+
+#. module: hr_behavioral_assessment_report
+#. odoo-python
+#: code:addons/hr_behavioral_assessment_report/models/hr_job.py:0
+msgid "Employees: %(name)s"
+msgstr ""
+
+#. module: hr_behavioral_assessment_report
+#: model_terms:ir.ui.view,arch_db:hr_behavioral_assessment_report.hr_employee_search_behavioral_score
+msgid "Group By"
+msgstr ""
+
+#. module: hr_behavioral_assessment_report
+#: model:ir.model.fields,help:hr_behavioral_assessment_report.field_hr_employee__behavioral_min_responses
+msgid "Group averages are shown only with at least this many responses."
+msgstr ""
+
+#. module: hr_behavioral_assessment_report
+#: model_terms:ir.ui.view,arch_db:hr_behavioral_assessment_report.hr_employee_view_form_behavioral
+msgid "Group results appear only with at least"
+msgstr ""
+
+#. module: hr_behavioral_assessment_report
+#: model_terms:ir.ui.view,arch_db:hr_behavioral_assessment_report.hr_employee_search_behavioral_score
+msgid "Job"
+msgstr ""
+
+#. module: hr_behavioral_assessment_report
+#: model:ir.model,name:hr_behavioral_assessment_report.model_hr_job
+msgid "Job Position"
+msgstr ""
+
+#. module: hr_behavioral_assessment_report
+#: model_terms:ir.ui.view,arch_db:hr_behavioral_assessment_report.hr_employee_search_behavioral_score
+msgid "Manager"
+msgstr ""
+
+#. module: hr_behavioral_assessment_report
+#: model:ir.model.fields,field_description:hr_behavioral_assessment_report.field_hr_employee__behavioral_manager_score
+msgid "Manager evaluation"
+msgstr ""
+
+#. module: hr_behavioral_assessment_report
+#: model:ir.model.fields,field_description:hr_behavioral_assessment_report.field_hr_employee__behavioral_peer_average
+msgid "Peer Average"
+msgstr ""
+
+#. module: hr_behavioral_assessment_report
+#: model:ir.model.fields,field_description:hr_behavioral_assessment_report.field_hr_employee__behavioral_peer_count
+msgid "Peer Responses"
+msgstr ""
+
+#. module: hr_behavioral_assessment_report
+#: model_terms:ir.ui.view,arch_db:hr_behavioral_assessment_report.hr_employee_view_form_behavioral
+msgid "Peer evaluation"
+msgstr ""
+
+#. module: hr_behavioral_assessment_report
+#: model:ir.model.fields,field_description:hr_behavioral_assessment_report.field_hr_employee__behavioral_score
+msgid "Score"
+msgstr ""
+
+#. module: hr_behavioral_assessment_report
+#: model:ir.model.fields,field_description:hr_behavioral_assessment_report.field_hr_employee__behavioral_team_count
+msgid "Scored Team Members"
+msgstr ""
+
+#. module: hr_behavioral_assessment_report
+#: model:ir.actions.act_window,name:hr_behavioral_assessment_report.employee_scores_action
+#: model:ir.ui.menu,name:hr_behavioral_assessment_report.menu_hr_behavioral_assessment_scores
+msgid "Scores by Employee"
+msgstr ""
+
+#. module: hr_behavioral_assessment_report
+#: model:ir.actions.act_window,name:hr_behavioral_assessment_report.leader_scores_action
+#: model:ir.ui.menu,name:hr_behavioral_assessment_report.menu_hr_behavioral_assessment_leader_scores
+msgid "Scores by Leader"
+msgstr ""
+
+#. module: hr_behavioral_assessment_report
+#: model:ir.model.fields,field_description:hr_behavioral_assessment_report.field_hr_employee__behavioral_topic_score_ids
+msgid "Scores by Topic"
+msgstr ""
+
+#. module: hr_behavioral_assessment_report
+#: model_terms:ir.ui.view,arch_db:hr_behavioral_assessment_report.hr_employee_view_form_behavioral
+msgid "Scores by topic"
+msgstr ""
+
+#. module: hr_behavioral_assessment_report
+#: model:ir.model.fields,field_description:hr_behavioral_assessment_report.field_hr_employee__behavioral_self_score
+msgid "Self-assessment"
+msgstr ""
+
+#. module: hr_behavioral_assessment_report
+#: model:ir.model.fields,field_description:hr_behavioral_assessment_report.field_hr_employee__behavioral_upward_average
+msgid "Subordinate Average"
+msgstr ""
+
+#. module: hr_behavioral_assessment_report
+#: model_terms:ir.ui.view,arch_db:hr_behavioral_assessment_report.hr_employee_view_form_behavioral
+msgid "Subordinate evaluation"
+msgstr ""
+
+#. module: hr_behavioral_assessment_report
+#: model_terms:ir.ui.view,arch_db:hr_behavioral_assessment_report.hr_employee_view_form_behavioral
+#: model_terms:ir.ui.view,arch_db:hr_behavioral_assessment_report.hr_employee_view_list_behavioral_leader
+msgid "Team"
+msgstr ""
+
+#. module: hr_behavioral_assessment_report
+#: model:ir.model.fields,field_description:hr_behavioral_assessment_report.field_hr_employee__behavioral_team_score
+msgid "Team Score"
+msgstr ""
+
+#. module: hr_behavioral_assessment_report
+#. odoo-python
+#: code:addons/hr_behavioral_assessment_report/models/hr_employee.py:0
+msgid "Team of %(name)s"
+msgstr ""
+
+#. module: hr_behavioral_assessment_report
+#: model:ir.model.fields,help:hr_behavioral_assessment_report.field_hr_employee__behavioral_can_see_team
+msgid ""
+"The Team tab is shown to the employee's own record and to the Behavioral "
+"Assessment managers."
+msgstr ""
+
+#. module: hr_behavioral_assessment_report
+#: model:ir.model.fields,help:hr_behavioral_assessment_report.field_hr_employee__behavioral_topic_score_ids
+msgid ""
+"Topic scores of the self-assessment and the manager's evaluation, with the "
+"same visibility as the list above."
+msgstr ""
+
+#. module: hr_behavioral_assessment_report
+#: model_terms:ir.ui.view,arch_db:hr_behavioral_assessment_report.hr_employee_view_form_behavioral
+msgid "responses, to keep respondents anonymous."
+msgstr ""
